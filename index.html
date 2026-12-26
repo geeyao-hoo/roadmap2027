@@ -4,21 +4,47 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hoo Gee Yao — 2027 Public Mutual Career Roadmap</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+   <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
   <style>
-    @media print {
-      .no-print { display: none !important; }
-      body { padding: 0 !important; }
-      .tab-panel { display: block !important; margin-bottom: 24px; }
+    :root{
+      --background:#f7f8fa;
+      --foreground:#16191d;
+      --card:#ffffff;
+      --content:#f1f3f6;
+      --border:#dfe3e8;
+      --muted-foreground:#5d6672;
+      --placeholder:#9aa3af;
+      --primary:#1f3a5f;
+      --primary-foreground:#ffffff;
+      --secondary:#e8edf4;
+      --secondary-foreground:#1f3a5f;
+      --success:#167a4e;
+      --warning:#b06a00;
+      --error:#b3261e;
+      --link:#1a5fb4;
+      --chart-1:#2563eb;
+      --chart-2:#0d9488;
+      --chart-3:#7c3aed;
     }
+    body{ font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .tab-btn[aria-selected="true"] {
       background-color: var(--primary);
       color: var(--primary-foreground);
       border-color: var(--primary);
     }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .no-print { display: none !important; }
+      body { padding: 0 !important; background: #fff !important; }
+      .tab-panel { display: block !important; margin-bottom: 18px; }
+      #tab-roadmap, #tab-simulator, #tab-branch { break-before: page; }
+      .rounded-2xl, .rounded-xl, table { break-inside: avoid; }
+      .overflow-x-auto { overflow: visible !important; }
+    }
   </style>
-</head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
   <div class="max-w-6xl mx-auto p-4 sm:p-6 space-y-5 min-w-0">
 
