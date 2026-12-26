@@ -8,24 +8,11 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <style>
     :root{
-      --background:#fdf4f4;
-      --foreground:#1a1416;
-      --card:#ffffff;
-      --content:#fdf0f0;
-      --border:#f0d4d6;
-      --muted-foreground:#6b5558;
-      --placeholder:#b09a9d;
-      --primary:#c8102e;
-      --primary-foreground:#ffffff;
-      --secondary:#fbe3e5;
-      --secondary-foreground:#9c0c24;
-      --success:#0f7a4a;
-      --warning:#c2600a;
-      --error:#9c0c24;
-      --link:#c8102e;
-      --chart-1:#c8102e;
-      --chart-2:#e8743a;
-      --chart-3:#7a2230;
+      --background:#fdf4f4; --foreground:#1a1416; --card:#ffffff; --content:#fdf0f0;
+      --border:#f0d4d6; --muted-foreground:#6b5558; --placeholder:#b09a9d;
+      --primary:#c8102e; --primary-foreground:#ffffff; --secondary:#fbe3e5;
+      --secondary-foreground:#9c0c24; --success:#0f7a4a; --warning:#c2600a;
+      --error:#9c0c24; --link:#c8102e; --chart-1:#c8102e; --chart-2:#e8743a; --chart-3:#7a2230;
     }
     body{
       font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -45,9 +32,7 @@
     header button:hover { background-color:rgba(255,255,255,.15) !important; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .tab-btn[aria-selected="true"] {
-      background-color: var(--primary);
-      color: var(--primary-foreground);
-      border-color: var(--primary);
+      background-color: var(--primary); color: var(--primary-foreground); border-color: var(--primary);
     }
     @media print {
       @page { size: A4 landscape; margin: 10mm; }
@@ -64,7 +49,6 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
   <div class="max-w-6xl mx-auto p-4 sm:p-6 space-y-5 min-w-0">
 
-    <!-- Header -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div class="space-y-1 min-w-0">
         <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -78,34 +62,19 @@
         </p>
       </div>
       <div class="flex items-center gap-2 no-print shrink-0">
-        <button onclick="resetTracker()" class="px-3 py-2 text-xs font-medium rounded-lg border border-[var(--border)] transition">
-          Reset Tracker
-        </button>
-        <button onclick="window.print()" class="px-3.5 py-2 text-xs font-medium rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
-          Print / Save PDF
-        </button>
+        <button onclick="resetTracker()" class="px-3 py-2 text-xs font-medium rounded-lg border border-[var(--border)] transition">Reset Tracker</button>
+        <button onclick="window.print()" class="px-3.5 py-2 text-xs font-medium rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Print / Save PDF</button>
       </div>
     </header>
 
-    <!-- Tabs -->
     <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1 no-print" role="tablist">
-      <button role="tab" aria-selected="true" data-tab="overview" class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">
-        1. Overview &amp; Status
-      </button>
-      <button role="tab" aria-selected="false" data-tab="roadmap" class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">
-        2. Phase Tracker &amp; Courses
-      </button>
-      <button role="tab" aria-selected="false" data-tab="simulator" class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">
-        3. Q2 Team Sales Simulator
-      </button>
-      <button role="tab" aria-selected="false" data-tab="branch" class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">
-        4. Review, Comments &amp; Q&amp;A
-      </button>
+      <button role="tab" aria-selected="true" data-tab="overview" class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">1. Overview &amp; Status</button>
+      <button role="tab" aria-selected="false" data-tab="roadmap" class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">2. Phase Tracker &amp; Courses</button>
+      <button role="tab" aria-selected="false" data-tab="simulator" class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">3. Q2 Team Sales Simulator</button>
+      <button role="tab" aria-selected="false" data-tab="branch" class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">4. Review, Comments &amp; Q&amp;A</button>
     </nav>
 
-    <!-- TAB 1: OVERVIEW -->
     <section id="tab-overview" class="tab-panel space-y-5">
-
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-1.5">
           <p class="text-xs text-[var(--muted-foreground)] font-medium">Personal Sales Shortfall</p>
@@ -136,40 +105,20 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-2">
-            <div class="flex justify-between text-xs font-medium">
-              <span>No. of Downline by Rank</span>
-              <span class="text-[var(--success)]">Fulfilled (100%)</span>
-            </div>
-            <div class="w-full h-3 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
-              <div class="h-full rounded-full" style="width:100%; background-color: var(--success);"></div>
-            </div>
+            <div class="flex justify-between text-xs font-medium"><span>No. of Downline by Rank</span><span class="text-[var(--success)]">Fulfilled (100%)</span></div>
+            <div class="w-full h-3 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]"><div class="h-full rounded-full" style="width:100%; background-color: var(--success);"></div></div>
           </div>
           <div class="space-y-2">
-            <div class="flex justify-between text-xs font-medium tabular-nums">
-              <span>Personal Sales (RM 704,764 / RM 850,000)</span>
-              <span>82.9%</span>
-            </div>
-            <div class="w-full h-3 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
-              <div class="h-full rounded-full" style="width:82.9%; background-color: var(--chart-1);"></div>
-            </div>
+            <div class="flex justify-between text-xs font-medium tabular-nums"><span>Personal Sales (RM 704,764 / RM 850,000)</span><span>82.9%</span></div>
+            <div class="w-full h-3 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]"><div class="h-full rounded-full" style="width:82.9%; background-color: var(--chart-1);"></div></div>
           </div>
           <div class="space-y-2">
-            <div class="flex justify-between text-xs font-medium tabular-nums">
-              <span>Group Sales — Downlines Only (RM 861,051 / RM 2,500,000)</span>
-              <span>34.4%</span>
-            </div>
-            <div class="w-full h-3 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
-              <div class="h-full rounded-full" style="width:34.4%; background-color: var(--chart-2);"></div>
-            </div>
+            <div class="flex justify-between text-xs font-medium tabular-nums"><span>Group Sales — Downlines Only (RM 861,051 / RM 2,500,000)</span><span>34.4%</span></div>
+            <div class="w-full h-3 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]"><div class="h-full rounded-full" style="width:34.4%; background-color: var(--chart-2);"></div></div>
           </div>
           <div class="space-y-2">
-            <div class="flex justify-between text-xs font-medium tabular-nums">
-              <span>Courses Completed (AM Classes + BEE)</span>
-              <span id="overview-course-pct" class="text-[var(--error)]">0%</span>
-            </div>
-            <div class="w-full h-3 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
-              <div id="overview-course-bar" class="h-full rounded-full transition-all" style="width:0%; background-color: var(--error);"></div>
-            </div>
+            <div class="flex justify-between text-xs font-medium tabular-nums"><span>Courses Completed (AM Classes + BEE)</span><span id="overview-course-pct" class="text-[var(--error)]">0%</span></div>
+            <div class="w-full h-3 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]"><div id="overview-course-bar" class="h-full rounded-full transition-all" style="width:0%; background-color: var(--error);"></div></div>
           </div>
         </div>
       </div>
@@ -188,12 +137,8 @@
               <li>Attend <strong class="text-[var(--foreground)]">ALL 6+ AM Courses</strong> + <strong class="text-[var(--foreground)]">BEE</strong></li>
               <li>Push <strong class="text-[var(--foreground)]">Rise &amp; Race</strong> (3.1M Core NSC buffer + 5+ QNIs)</li>
               <li>Capture <strong class="text-[var(--foreground)]">Kick Start P1–P3</strong> &amp; <strong class="text-[var(--foreground)]">PRC 150%/120%/100%</strong></li>
-              <li>Prepare <strong class="text-[var(--foreground)]">Q2 Recruit List</strong> (10–15 names) &amp; check in with 2 active downlines</li>
+              <li>Prepare <strong class="text-[var(--foreground)]">Q2 Recruit List</strong> (10–15 names)</li>
             </ul>
-            <div class="pt-2 border-t border-[var(--border)] text-xs flex justify-between">
-              <span class="text-[var(--muted-foreground)]">Focus split:</span>
-              <span class="font-medium">Personal + Classes First</span>
-            </div>
           </div>
           <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
@@ -203,15 +148,11 @@
             <h3 class="text-sm font-bold">Launch Team Challenge</h3>
             <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4">
               <li>Recruit &amp; coach <strong class="text-[var(--foreground)]">3–4 Active Builders</strong></li>
-              <li><strong class="text-[var(--foreground)]">Track A (Monthly):</strong> RM 150k/mo Cash-eq (450k/qtr)</li>
-              <li><strong class="text-[var(--foreground)]">Track B (Quarterly):</strong> RM 500k/qtr Cash-eq</li>
-              <li>Keep each builder <strong class="text-[var(--foreground)]">below RM 900k</strong> until AM activates (AS auto-removed from quota)</li>
-              <li>Qualify <strong class="text-[var(--foreground)]">Q2 AS Campaign</strong> (&gt;RM150k GNS + ≥2 recruits + BEE)</li>
+              <li><strong class="text-[var(--foreground)]">Track A:</strong> RM 150k/mo Cash-eq (450k/qtr)</li>
+              <li><strong class="text-[var(--foreground)]">Track B:</strong> RM 500k/qtr Cash-eq</li>
+              <li>Keep each builder <strong class="text-[var(--foreground)]">below RM 900k</strong> until AM activates</li>
+              <li>Qualify <strong class="text-[var(--foreground)]">Q2 AS Campaign</strong></li>
             </ul>
-            <div class="pt-2 border-t border-[var(--border)] text-xs flex justify-between">
-              <span class="text-[var(--muted-foreground)]">Group Milestone:</span>
-              <span class="font-medium text-[var(--success)]">RM 1.50M – RM 2.00M Added</span>
-            </div>
           </div>
           <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
@@ -221,67 +162,18 @@
             <h3 class="text-sm font-bold">Promote to AM &amp; Build 3–4 AS</h3>
             <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4">
               <li>Activate <strong class="text-[var(--foreground)]">UTC-AM</strong> promotion</li>
-              <li>Guide <strong class="text-[var(--foreground)]">all 3–4 builders past RM 900k → UTC-AS</strong></li>
-              <li>Target <strong class="text-[var(--foreground)]">Q3 &amp; Q4 AM Campaign</strong> milestones</li>
-              <li>Maintain <strong class="text-[var(--foreground)]">3.15M+ Core NSC</strong> through 27 Dec</li>
-              <li>Complete <strong class="text-[var(--foreground)]">1+ New DDA</strong> &amp; <strong class="text-[var(--foreground)]">7.5k p-NSC</strong> requirements</li>
+              <li>Guide <strong class="text-[var(--foreground)]">3–4 builders past RM 900k → UTC-AS</strong></li>
+              <li>Target <strong class="text-[var(--foreground)]">Q3 &amp; Q4 AM Campaign</strong></li>
+              <li>Maintain <strong class="text-[var(--foreground)]">3.15M+ Core NSC</strong></li>
             </ul>
-            <div class="pt-2 border-t border-[var(--border)] text-xs flex justify-between">
-              <span class="text-[var(--muted-foreground)]">2027 End State:</span>
-              <span class="font-medium text-[var(--success)]">UTC-AM + 3–4 New AS</span>
-            </div>
           </div>
         </div>
       </div>
 
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-semibold">Milestone Priority &amp; Readiness Review</h2>
-          <span class="text-xs px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">For Branch Manager &amp; Upline Feedback</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1">
-            <div class="flex justify-between items-center font-semibold">
-              <span>Personal Quota (RM 145k)</span>
-              <span class="text-[var(--success)]">VERY HIGH</span>
-            </div>
-            <p class="text-[var(--muted-foreground)]">Already 82.9% complete. Planned to clear in Period 1 (Jan 2027).</p>
-          </div>
-          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1">
-            <div class="flex justify-between items-center font-semibold">
-              <span>Courses &amp; BEE</span>
-              <span class="text-[var(--warning)]">PRIORITY</span>
-            </div>
-            <p class="text-[var(--muted-foreground)]">Enrol immediately in Q1 so training never delays AM promotion or Q2 campaigns.</p>
-          </div>
-          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1">
-            <div class="flex justify-between items-center font-semibold">
-              <span>Promote to AM (2027)</span>
-              <span class="text-[var(--success)]">HIGH</span>
-            </div>
-            <p class="text-[var(--muted-foreground)]">Achievable via Q2–Q3 team ramp (3–4 steady builders), keeping each under RM 900k first.</p>
-          </div>
-          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1">
-            <div class="flex justify-between items-center font-semibold">
-              <span>Rise &amp; Race (3.1M by 26 Mar)</span>
-              <span class="text-[var(--error)]">AGGRESSIVE</span>
-            </div>
-            <p class="text-[var(--muted-foreground)]">~1.03M Core NSC/period for P1–P3 (seeking Branch Manager feedback). Backup: Perth (2.7M+) or 4.0M Santorini.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-semibold">2027 Group Sales Trajectory vs. RM 2.5M AM Quota</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Starting balance: RM 861k (downlines only) · Rocket (4×500k in Q2) vs. Steady (ramp Apr–Dec) paths</p>
-          </div>
-          <div class="flex flex-wrap gap-3 text-xs">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-1 rounded inline-block" style="background: var(--chart-1);"></span>Rocket (AM by Jul)</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-1 rounded inline-block" style="background: var(--chart-2);"></span>Steady (AM by Oct)</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 inline-block" style="border-top: 2px dashed var(--error);"></span>RM 2.5M Quota</span>
-          </div>
+        <div>
+          <h2 class="text-base font-semibold">2027 Group Sales Trajectory vs. RM 2.5M AM Quota</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Starting balance: RM 861k (downlines only)</p>
         </div>
         <div class="w-full overflow-x-auto">
           <svg id="trajectory-chart" viewBox="0 0 760 270" class="w-full max-w-[620px] mx-auto h-auto"></svg>
@@ -289,14 +181,10 @@
       </div>
     </section>
 
-    <!-- TAB 2 -->
     <section id="tab-roadmap" class="tab-panel hidden space-y-5">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-semibold">Required Courses Checklist (Interactive — Auto-Saves)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Tick each class once completed. Check UTC Connect for any additional classes listed below ETL2.</p>
-          </div>
+          <h2 class="text-base font-semibold">Required Courses Checklist</h2>
           <span id="course-badge" class="px-3 py-1 text-xs font-semibold rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] tabular-nums">0 / 7 Completed</span>
         </div>
         <div id="course-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
@@ -304,8 +192,8 @@
 
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
         <div>
-          <h2 class="text-base font-semibold">2027 Live Sales Tracker (For Branch Manager Check-Ins)</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Enter actual sales (in RM thousands, e.g., 160 = RM160,000). Auto-calculates Core NSC &amp; AM quota progress.</p>
+          <h2 class="text-base font-semibold">2027 Live Sales Tracker</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Enter actual sales in RM thousands (160 = RM160,000).</p>
         </div>
         <div class="w-full overflow-x-auto">
           <table class="w-full text-xs border-collapse min-w-[700px]">
@@ -313,10 +201,10 @@
               <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
                 <th class="py-2.5 px-2 font-semibold">Period / Quarter</th>
                 <th class="py-2.5 px-2 font-semibold">Personal Plan</th>
-                <th class="py-2.5 px-2 font-semibold">Actual Cash (RM k)</th>
-                <th class="py-2.5 px-2 font-semibold">Actual EPF (RM k)</th>
-                <th class="py-2.5 px-2 font-semibold">Actual PRS (RM k)</th>
-                <th class="py-2.5 px-2 font-semibold">Group Plan (Downlines)</th>
+                <th class="py-2.5 px-2 font-semibold">Cash (RM k)</th>
+                <th class="py-2.5 px-2 font-semibold">EPF (RM k)</th>
+                <th class="py-2.5 px-2 font-semibold">PRS (RM k)</th>
+                <th class="py-2.5 px-2 font-semibold">Group Plan</th>
                 <th class="py-2.5 px-2 font-semibold">Actual Group (RM k)</th>
                 <th class="py-2.5 px-2 font-semibold text-right">Core NSC Pts</th>
               </tr>
@@ -338,42 +226,32 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
           <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] flex justify-between items-center tabular-nums">
-            <span class="text-[var(--muted-foreground)]">Personal Quota</span>
-            <strong id="live-personal-status">RM 704.8k / 850k</strong>
+            <span class="text-[var(--muted-foreground)]">Personal Quota</span><strong id="live-personal-status">RM 704.8k / 850k</strong>
           </div>
           <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] flex justify-between items-center tabular-nums">
-            <span class="text-[var(--muted-foreground)]">Group Quota</span>
-            <strong id="live-group-status">RM 861.1k / 2,500k</strong>
+            <span class="text-[var(--muted-foreground)]">Group Quota</span><strong id="live-group-status">RM 861.1k / 2,500k</strong>
           </div>
           <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] flex justify-between items-center tabular-nums">
-            <span class="text-[var(--muted-foreground)]">39th NSC Trip Status</span>
-            <strong id="live-nsc-status">In Progress</strong>
+            <span class="text-[var(--muted-foreground)]">39th NSC Trip Status</span><strong id="live-nsc-status">In Progress</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3 -->
     <section id="tab-simulator" class="tab-panel hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-5">
           <div>
             <h2 class="text-base font-semibold">Q2 Team Sales Simulator</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Test how different mixes of Track A &amp; Track B builders cover the RM 1.64M Group Sales shortfall before Q3.</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Test how Track A &amp; B builders cover the RM 1.64M shortfall.</p>
           </div>
           <div class="space-y-4 text-xs">
             <label class="block space-y-1.5">
-              <div class="flex justify-between font-medium">
-                <span>Track A Builders (RM 150k/mo × 3 mo = 450k)</span>
-                <span id="sim-a-val" class="font-mono tabular-nums text-[var(--primary)]">2 agents</span>
-              </div>
+              <div class="flex justify-between font-medium"><span>Track A Builders (450k/qtr)</span><span id="sim-a-val" class="font-mono tabular-nums text-[var(--primary)]">2 agents</span></div>
               <input id="sim-a" type="range" min="0" max="8" value="2" class="w-full accent-[var(--primary)]" />
             </label>
             <label class="block space-y-1.5">
-              <div class="flex justify-between font-medium">
-                <span>Track B Builders (RM 500k/qtr accum.)</span>
-                <span id="sim-b-val" class="font-mono tabular-nums text-[var(--primary)]">2 agents</span>
-              </div>
+              <div class="flex justify-between font-medium"><span>Track B Builders (500k/qtr)</span><span id="sim-b-val" class="font-mono tabular-nums text-[var(--primary)]">2 agents</span></div>
               <input id="sim-b" type="range" min="0" max="8" value="2" class="w-full accent-[var(--primary)]" />
             </label>
             <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2">
@@ -382,9 +260,9 @@
                 <span class="px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--warning)] font-medium">PROPOSAL · FOR REVIEW</span>
               </div>
               <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
-                <li><strong class="text-[var(--foreground)]">Track A (Monthly — RM 150k/mo, NO accumulation):</strong> Must hit <strong class="text-[var(--foreground)]">RM 150k within that single month</strong> to earn the monthly award <em>(cash / reward — value TBA)</em>. If missed, resets next month (does not accumulate to RM 450k) + PM New UTC Cash Incentive.</li>
-                <li><strong class="text-[var(--foreground)]">Track B (Quarterly — RM 500k/qtr, accumulation allowed):</strong> Can accumulate across the 3-month quarter to reach RM 500k for the grand award <em>(air ticket / cash reward — value TBA)</em> + PM New UTC Cash Incentive.</li>
-                <li>Builders pick <strong>one track</strong> before Q2 starts (net client sales only, excl. own-account &amp; Pink Form). Final mechanics &amp; compliance pending Branch Manager review.</li>
+                <li><strong class="text-[var(--foreground)]">Track A (Monthly, NO accumulation):</strong> must hit RM 150k within a single month for the monthly award <em>(TBA)</em>. Resets if missed.</li>
+                <li><strong class="text-[var(--foreground)]">Track B (Quarterly, accumulation allowed):</strong> RM 500k across the quarter for the grand award <em>(TBA)</em>.</li>
+                <li>Builders pick <strong>one track</strong> before Q2 (net client sales only). Mechanics &amp; compliance pending review.</li>
               </ul>
             </div>
           </div>
@@ -393,34 +271,17 @@
         <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-base font-semibold">Q2 Group Sales Coverage (Apr – Jun 2027)</h2>
-            <span id="sim-am-badge" class="px-3 py-1 rounded-full text-xs font-semibold">AM Target Met in Q2!</span>
+            <span id="sim-am-badge" class="px-3 py-1 rounded-full text-xs font-semibold">—</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs tabular-nums">
-            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1">
-              <span class="text-[var(--muted-foreground)] block">Active Builders</span>
-              <span id="out-agents" class="text-lg font-bold">4 agents</span>
-            </div>
-            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1">
-              <span class="text-[var(--muted-foreground)] block">Track A Sales</span>
-              <span id="out-sales-a" class="text-lg font-bold">RM 0.00M</span>
-            </div>
-            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1">
-              <span class="text-[var(--muted-foreground)] block">Track B Sales</span>
-              <span id="out-sales-b" class="text-lg font-bold">RM 2.00M</span>
-            </div>
-            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1">
-              <span class="text-[var(--muted-foreground)] block">Total Q2 Sales</span>
-              <span id="out-sales" class="text-lg font-bold text-[var(--success)]">RM 2.00M</span>
-            </div>
+            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1"><span class="text-[var(--muted-foreground)] block">Active Builders</span><span id="out-agents" class="text-lg font-bold">4</span></div>
+            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1"><span class="text-[var(--muted-foreground)] block">Track A Sales</span><span id="out-sales-a" class="text-lg font-bold">—</span></div>
+            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1"><span class="text-[var(--muted-foreground)] block">Track B Sales</span><span id="out-sales-b" class="text-lg font-bold">—</span></div>
+            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1"><span class="text-[var(--muted-foreground)] block">Total Q2 Sales</span><span id="out-sales" class="text-lg font-bold text-[var(--success)]">—</span></div>
           </div>
           <div class="space-y-2">
-            <div class="flex justify-between text-xs font-medium tabular-nums">
-              <span>Group Sales Shortfall Covered (Target: RM 1,638,949)</span>
-              <span id="out-cover-pct">122%</span>
-            </div>
-            <div class="w-full h-4 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
-              <div id="out-cover-bar" class="h-full rounded-full transition-all" style="width:100%; background-color: var(--success);"></div>
-            </div>
+            <div class="flex justify-between text-xs font-medium tabular-nums"><span>Shortfall Covered (Target: RM 1,638,949)</span><span id="out-cover-pct">—</span></div>
+            <div class="w-full h-4 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]"><div id="out-cover-bar" class="h-full rounded-full transition-all" style="width:0%;"></div></div>
           </div>
           <div class="space-y-2">
             <p class="text-xs font-medium text-[var(--muted-foreground)]">Q2 Group Sales vs. AM Shortfall (RM Millions)</p>
@@ -428,69 +289,18 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1">
-              <div class="flex items-center justify-between font-semibold">
-                <span>Equalisation Risk (vs. RM 900k AS)</span>
-                <span class="text-[var(--success)]">LOW RISK</span>
-              </div>
-              <p class="text-[var(--muted-foreground)]">Confirmed rule: Promoted AS (RM 900k) is automatically removed from the RM 2.5M quota. Track A (450k/qtr) &amp; Track B (500k/qtr) both stay safely below RM 900k before AM activation.</p>
+              <div class="flex items-center justify-between font-semibold"><span>Equalisation Risk (vs. RM 900k AS)</span><span class="text-[var(--success)]">LOW RISK</span></div>
+              <p class="text-[var(--muted-foreground)]">Promoted AS (RM 900k) is automatically removed from the RM 2.5M quota. Both tracks stay below RM 900k before AM activation.</p>
             </div>
             <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1">
-              <div class="flex items-center justify-between font-semibold">
-                <span>New UTC Q2 Eligibility</span>
-                <span id="out-r2b-tag" class="text-[var(--warning)]">4 / 6 R2B</span>
-              </div>
-              <p class="text-[var(--muted-foreground)]">Recruits also qualify for New UTC Cash Incentive (100% Cash + 50% EPF) &amp; Yogyakarta (700k NSC).</p>
+              <div class="flex items-center justify-between font-semibold"><span>New UTC Q2 Eligibility</span><span id="out-r2b-tag" class="text-[var(--warning)]">—</span></div>
+              <p class="text-[var(--muted-foreground)]">Recruits also qualify for New UTC Cash Incentive &amp; Yogyakarta (700k NSC).</p>
             </div>
           </div>
         </div>
       </div>
-
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-semibold">2027 New UTC Milestone Alignment (Proposal Draft)</h2>
-          <span class="px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--warning)] text-xs font-medium">Award Values TBA</span>
-        </div>
-        <div class="w-full overflow-x-auto">
-          <table class="w-full text-xs border-collapse min-w-[600px] tabular-nums">
-            <thead>
-              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
-                <th class="py-2 px-2">Monthly Target (Cash-eq)*</th>
-                <th class="py-2 px-2">3-Month Cumulative</th>
-                <th class="py-2 px-2">PM New UTC Cash Incentive**</th>
-                <th class="py-2 px-2">Proposed Team Challenge Award</th>
-                <th class="py-2 px-2">First-Year Trip Path</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[var(--border)]">
-              <tr>
-                <td class="py-2.5 px-2 font-medium">RM 150k / mo — Track A (Monthly)</td>
-                <td class="py-2.5 px-2"><em>No accum.</em> (450k if 3/3 mo)</td>
-                <td class="py-2.5 px-2 text-[var(--success)]">RM 300/mo (RM 900/qtr)</td>
-                <td class="py-2.5 px-2 font-medium">Monthly Cash / Reward Award <em>(TBA)</em></td>
-                <td class="py-2.5 px-2">Yogyakarta (700k NSC)</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-2 font-medium">~RM 167k / mo avg — Track B (Quarterly)</td>
-                <td class="py-2.5 px-2">RM 500k</td>
-                <td class="py-2.5 px-2 text-[var(--success)]">RM 300–600/mo</td>
-                <td class="py-2.5 px-2 font-medium">Air Ticket / Cash Reward Award <em>(TBA)</em></td>
-                <td class="py-2.5 px-2">Yogyakarta (700k NSC)</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-2 font-medium">RM 200k / mo</td>
-                <td class="py-2.5 px-2">RM 600k</td>
-                <td class="py-2.5 px-2 text-[var(--success)]">RM 600/mo (RM 1,800/qtr)</td>
-                <td class="py-2.5 px-2 font-medium">Air Ticket / Cash Reward Award <em>(TBA)</em></td>
-                <td class="py-2.5 px-2">Yogyakarta + AS Pipeline</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="text-xs text-[var(--muted-foreground)]">*Cash-eq = 100% Cash + 50% EPF loaded E/B/MA units. **Official Public Mutual campaign (Newbies Orientation Programme required from Month 2+). Own-account investments &amp; Pink Form purchases are excluded from R2B Pro, Top Recruiter, and the proposed Team Challenge. Exact award amounts will be finalized after Branch Manager review.</p>
-      </div>
     </section>
 
-              <!-- TAB 4 -->
     <section id="tab-branch" class="tab-panel hidden space-y-5">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
         <h3 class="text-sm font-bold">2027 Official Campaign Dates</h3>
@@ -510,123 +320,96 @@
         </div>
       </div>
     </section>
-          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2.5">
-            <h3 class="text-sm font-bold">2027 Official Campaign Dates</h3>
-            <div class="divide-y divide-[var(--border)] tabular-nums">
-              <div class="py-2 flex justify-between gap-2"><span class="font-medium">Kick Start P1 (45% / 25%)</span><span class="text-[var(--muted-foreground)]">29 Dec – 25 Jan (proc. 26 Feb)</span></div>
-              <div class="py-2 flex justify-between gap-2"><span class="font-medium">Kick Start P2 (43% / 23%)</span><span class="text-[var(--muted-foreground)]">26 Jan – 26 Feb (proc. 26 Mar)</span></div>
-              <div class="py-2 flex justify-between gap-2"><span class="font-medium">Kick Start P3 (42% / 22%)</span><span class="text-[var(--muted-foreground)]">27 Feb – 26 Mar (proc. 30 Apr)</span></div>
-              <div class="py-2 flex justify-between gap-2"><span class="font-medium">Kick Start P4 (40% / 20%)</span><span class="text-[var(--muted-foreground)]">27 Mar – 30 Apr (proc. 28 May)</span></div>
-              <div class="py-2 flex justify-between gap-2"><span class="font-medium">PRC Campaign (150%→50%)</span><span class="text-[var(--muted-foreground)]">1 Jan – 30 Apr (RM 15k+/period)</span></div>
-              <div class="py-2 flex justify-between gap-2"><span class="font-medium">Rise &amp; Race (3.1M target / 3.0M min)</span><span class="text-[var(--muted-foreground)]">29 Dec 2026 – 26 Mar 2027</span></div>
-              <div class="py-2 flex justify-between gap-2"><span class="font-medium">R2B Pro (6 QNRs, excl. own)</span><span class="text-[var(--muted-foreground)]">1 Jan – 30 Jun 2027</span></div>
-              <div class="py-2 flex justify-between gap-2"><span class="font-medium">39th NSC / AM &amp; AS Incentive</span><span class="text-[var(--muted-foreground)]">29 Dec 2026 – 27 Dec 2027</span></div>
-            </div>
-          </div>
-        </div>
 
   </div>
 
   <script>
-    const STORE_KEY = 'hgy_2027_bm_roadmap_v3';
+    const STORE_KEY = 'hgy_2027_v4';
     const DEFAULT_STATE = {
       courses: { bee:false, nbs:false, m1:false, m2:false, m3:false, fab:false, etl2:false },
       periods: [
         { id:'p1', label:'P1 (29 Dec – 25 Jan)', pTarget:'160k C + 160k E + 15k P', tTarget:'Light check-in', cash:0, epf:0, prs:0, team:0 },
         { id:'p2', label:'P2 (26 Jan – 26 Feb)', pTarget:'160k C + 160k E + 15k P', tTarget:'Light check-in', cash:0, epf:0, prs:0, team:0 },
         { id:'p3', label:'P3 (27 Feb – 26 Mar)', pTarget:'160k C + 160k E + 15k P', tTarget:'Light check-in', cash:0, epf:0, prs:0, team:0 },
-        { id:'q2', label:'Q2 (Apr – Jun · Launch!)', pTarget:'450k C + 450k E + 35k P', tTarget:'1.50M – 2.00M (3–4×B)', cash:0, epf:0, prs:0, team:0 },
-        { id:'q3', label:'Q3 (Jul – Sep · AM)', pTarget:'435k C + 435k E + 30k P', tTarget:'540k+ (coach → AS)', cash:0, epf:0, prs:0, team:0 },
-        { id:'q4', label:'Q4 (Oct – 27 Dec)', pTarget:'435k C + 435k E + 30k P', tTarget:'750k+ (3–4 AS)', cash:0, epf:0, prs:0, team:0 }
+        { id:'q2', label:'Q2 (Apr – Jun · Launch!)', pTarget:'450k C + 450k E + 35k P', tTarget:'1.50M – 2.00M', cash:0, epf:0, prs:0, team:0 },
+        { id:'q3', label:'Q3 (Jul – Sep · AM)', pTarget:'435k C + 435k E + 30k P', tTarget:'540k+', cash:0, epf:0, prs:0, team:0 },
+        { id:'q4', label:'Q4 (Oct – 27 Dec)', pTarget:'435k C + 435k E + 30k P', tTarget:'750k+', cash:0, epf:0, prs:0, team:0 }
       ]
     };
-
     const COURSES_META = [
-      { id:'bee',  name:'BEE (Build Excellent Empire)', tag:'AM/AS Incentive' },
-      { id:'nbs',  name:'Need Based Selling (NBS)', tag:'AM Promo' },
-      { id:'m1',   name:'UTIPPS – Investment Blueprint 1 (M1)', tag:'AM Promo' },
-      { id:'m2',   name:'UTIPPS/I-UTIPPS – TVM & Economics (M2)', tag:'AM Promo' },
-      { id:'m3',   name:'UTIPPS – Investment (M3)', tag:'AM Promo' },
-      { id:'fab',  name:'Fundamental of Agency Building (FAB)', tag:'AM Promo' },
+      { id:'bee', name:'BEE (Build Excellent Empire)', tag:'AM/AS Incentive' },
+      { id:'nbs', name:'Need Based Selling (NBS)', tag:'AM Promo' },
+      { id:'m1', name:'UTIPPS – Investment Blueprint 1 (M1)', tag:'AM Promo' },
+      { id:'m2', name:'UTIPPS/I-UTIPPS – TVM & Economics (M2)', tag:'AM Promo' },
+      { id:'m3', name:'UTIPPS – Investment (M3)', tag:'AM Promo' },
+      { id:'fab', name:'Fundamental of Agency Building (FAB)', tag:'AM Promo' },
       { id:'etl2', name:'ETL2: InvestorEngage & Fund Returns', tag:'AM Promo' }
     ];
 
     let state = loadState();
-    function loadState() {
+    function loadState(){
       try {
         const raw = localStorage.getItem(STORE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        const parsed = JSON.parse(raw);
+        const p = JSON.parse(raw);
         return {
-          courses: { ...DEFAULT_STATE.courses, ...(parsed.courses || {}) },
+          courses: { ...DEFAULT_STATE.courses, ...(p.courses || {}) },
           periods: DEFAULT_STATE.periods.map(dp => {
-            const found = (parsed.periods || []).find(p => p.id === dp.id);
-            return found ? { ...dp, cash:+found.cash||0, epf:+found.epf||0, prs:+found.prs||0, team:+found.team||0 } : dp;
+            const f = (p.periods || []).find(x => x.id === dp.id);
+            return f ? { ...dp, cash:+f.cash||0, epf:+f.epf||0, prs:+f.prs||0, team:+f.team||0 } : dp;
           })
         };
       } catch { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
     }
     function saveState(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
     function resetTracker(){
-      if (!confirm('Reset all entered tracker numbers and checkboxes?')) return;
-      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      saveState(); renderCourses(); renderTracker();
+      if (!confirm('Reset all tracker numbers and checkboxes?')) return;
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); renderCourses(); renderTracker();
     }
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.tab;
         document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', b === btn));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${id}`));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + id));
         if (id === 'overview') drawTrajectoryChart();
         if (id === 'simulator') updateSimulator();
       });
     });
 
-    function renderCourses() {
-      const container = document.getElementById('course-list');
-      container.innerHTML = '';
-      let done = 0;
+    function renderCourses(){
+      const c0 = document.getElementById('course-list'); c0.innerHTML = ''; let done = 0;
       COURSES_META.forEach(c => {
-        const checked = !!state.courses[c.id];
-        if (checked) done++;
+        const checked = !!state.courses[c.id]; if (checked) done++;
         const label = document.createElement('label');
         label.className = 'flex items-start gap-2.5 p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)] transition';
-        label.innerHTML = `
-          <input type="checkbox" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-[var(--primary)] shrink-0" />
-          <div class="min-w-0">
-            <div class="font-medium ${checked ? 'line-through text-[var(--muted-foreground)]' : ''}">${c.name}</div>
-            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${c.tag}</span>
-          </div>`;
-        label.querySelector('input').addEventListener('change', e => {
-          state.courses[c.id] = e.target.checked; saveState(); renderCourses();
-        });
-        container.appendChild(label);
+        label.innerHTML = '<input type="checkbox" ' + (checked ? 'checked' : '') + ' class="mt-0.5 w-4 h-4 accent-[var(--primary)] shrink-0" /><div class="min-w-0"><div class="font-medium ' + (checked ? 'line-through text-[var(--muted-foreground)]' : '') + '">' + c.name + '</div><span class="inline-block mt-1 px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">' + c.tag + '</span></div>';
+        label.querySelector('input').addEventListener('change', e => { state.courses[c.id] = e.target.checked; saveState(); renderCourses(); });
+        c0.appendChild(label);
       });
       const pct = Math.round((done / COURSES_META.length) * 100);
-      document.getElementById('course-badge').textContent = `${done} / ${COURSES_META.length} Completed`;
+      document.getElementById('course-badge').textContent = done + ' / ' + COURSES_META.length + ' Completed';
       const pe = document.getElementById('overview-course-pct');
-      pe.textContent = `${pct}%`;
+      pe.textContent = pct + '%';
       pe.style.color = pct === 100 ? 'var(--success)' : pct > 0 ? 'var(--warning)' : 'var(--error)';
       const bar = document.getElementById('overview-course-bar');
-      bar.style.width = `${pct}%`;
+      bar.style.width = pct + '%';
       bar.style.backgroundColor = pct === 100 ? 'var(--success)' : pct > 0 ? 'var(--warning)' : 'var(--error)';
     }
 
-    function renderTracker() {
-      const tbody = document.getElementById('tracker-rows');
-      tbody.innerHTML = '';
+    function renderTracker(){
+      const tbody = document.getElementById('tracker-rows'); tbody.innerHTML = '';
       state.periods.forEach((p, idx) => {
         const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td class="py-2.5 px-2 font-medium">${p.label}</td>
-          <td class="py-2.5 px-2 text-[var(--muted-foreground)]">${p.pTarget}</td>
-          <td class="py-2 px-2"><input type="number" min="0" data-idx="${idx}" data-field="cash" value="${p.cash || ''}" placeholder="0" class="w-20 px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-xs tabular-nums" /></td>
-          <td class="py-2 px-2"><input type="number" min="0" data-idx="${idx}" data-field="epf" value="${p.epf || ''}" placeholder="0" class="w-20 px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-xs tabular-nums" /></td>
-          <td class="py-2 px-2"><input type="number" min="0" data-idx="${idx}" data-field="prs" value="${p.prs || ''}" placeholder="0" class="w-20 px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-xs tabular-nums" /></td>
-          <td class="py-2.5 px-2 text-[var(--muted-foreground)]">${p.tTarget}</td>
-          <td class="py-2 px-2"><input type="number" min="0" data-idx="${idx}" data-field="team" value="${p.team || ''}" placeholder="0" class="w-24 px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-xs tabular-nums" /></td>
-          <td id="row-nsc-${idx}" class="py-2.5 px-2 text-right font-semibold">0</td>`;
+        tr.innerHTML =
+          '<td class="py-2.5 px-2 font-medium">' + p.label + '</td>' +
+          '<td class="py-2.5 px-2 text-[var(--muted-foreground)]">' + p.pTarget + '</td>' +
+          '<td class="py-2 px-2"><input type="number" min="0" data-idx="' + idx + '" data-field="cash" value="' + (p.cash || '') + '" placeholder="0" class="w-20 px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-xs tabular-nums" /></td>' +
+          '<td class="py-2 px-2"><input type="number" min="0" data-idx="' + idx + '" data-field="epf" value="' + (p.epf || '') + '" placeholder="0" class="w-20 px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-xs tabular-nums" /></td>' +
+          '<td class="py-2 px-2"><input type="number" min="0" data-idx="' + idx + '" data-field="prs" value="' + (p.prs || '') + '" placeholder="0" class="w-20 px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-xs tabular-nums" /></td>' +
+          '<td class="py-2.5 px-2 text-[var(--muted-foreground)]">' + p.tTarget + '</td>' +
+          '<td class="py-2 px-2"><input type="number" min="0" data-idx="' + idx + '" data-field="team" value="' + (p.team || '') + '" placeholder="0" class="w-24 px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-xs tabular-nums" /></td>' +
+          '<td id="row-nsc-' + idx + '" class="py-2.5 px-2 text-right font-semibold">0</td>';
         tr.querySelectorAll('input').forEach(inp => {
           inp.addEventListener('input', () => {
             state.periods[+inp.dataset.idx][inp.dataset.field] = Math.max(0, parseFloat(inp.value) || 0);
@@ -638,29 +421,26 @@
       updateTrackerTotals();
     }
 
-    function updateTrackerTotals() {
+    function updateTrackerTotals(){
       let sc=0, se=0, sp=0, st=0, snsc=0;
       state.periods.forEach((p, idx) => {
-        const nsc = Math.round((p.cash * 1.0 + p.epf * 0.5 + p.prs * 0.5) * 1000);
+        const nsc = Math.round((p.cash + p.epf * 0.5 + p.prs * 0.5) * 1000);
         sc += p.cash; se += p.epf; sp += p.prs; st += p.team; snsc += nsc;
-        const el = document.getElementById(`row-nsc-${idx}`);
+        const el = document.getElementById('row-nsc-' + idx);
         if (el) el.textContent = nsc.toLocaleString();
       });
-      document.getElementById('sum-cash').textContent = `${sc.toLocaleString()}k`;
-      document.getElementById('sum-epf').textContent  = `${se.toLocaleString()}k`;
-      document.getElementById('sum-prs').textContent  = `${sp.toLocaleString()}k`;
-      document.getElementById('sum-team').textContent = `${st.toLocaleString()}k`;
-      document.getElementById('sum-nsc').textContent  = snsc.toLocaleString();
-
-      const newPersonal = 704.764 + sc + se * 0.5;
-      const newGroup = 861.051 + st;
+      document.getElementById('sum-cash').textContent = sc.toLocaleString() + 'k';
+      document.getElementById('sum-epf').textContent = se.toLocaleString() + 'k';
+      document.getElementById('sum-prs').textContent = sp.toLocaleString() + 'k';
+      document.getElementById('sum-team').textContent = st.toLocaleString() + 'k';
+      document.getElementById('sum-nsc').textContent = snsc.toLocaleString();
+      const np = 704.764 + sc + se * 0.5, ng = 861.051 + st;
       const pEl = document.getElementById('live-personal-status');
-      pEl.textContent = newPersonal >= 850 ? `CLEARED (${newPersonal.toFixed(0)}k / 850k)` : `RM ${newPersonal.toFixed(1)}k / 850k`;
-      pEl.style.color = newPersonal >= 850 ? 'var(--success)' : 'var(--foreground)';
+      pEl.textContent = np >= 850 ? 'CLEARED (' + np.toFixed(0) + 'k / 850k)' : 'RM ' + np.toFixed(1) + 'k / 850k';
+      pEl.style.color = np >= 850 ? 'var(--success)' : 'var(--foreground)';
       const gEl = document.getElementById('live-group-status');
-      gEl.textContent = newGroup >= 2500 ? `CLEARED (${newGroup.toFixed(0)}k / 2,500k)` : `RM ${newGroup.toFixed(1)}k / 2,500k`;
-      gEl.style.color = newGroup >= 2500 ? 'var(--success)' : 'var(--foreground)';
-
+      gEl.textContent = ng >= 2500 ? 'CLEARED (' + ng.toFixed(0) + 'k / 2,500k)' : 'RM ' + ng.toFixed(1) + 'k / 2,500k';
+      gEl.style.color = ng >= 2500 ? 'var(--success)' : 'var(--foreground)';
       let trip = 'In Progress';
       if (snsc >= 5025000) trip = 'Santorini + RM3k';
       else if (snsc >= 4000000) trip = 'Santorini Trip';
@@ -673,115 +453,81 @@
       tEl.style.color = snsc >= 1000000 ? 'var(--success)' : 'var(--foreground)';
     }
 
-    function drawTrajectoryChart() {
+    function drawTrajectoryChart(){
       const svg = document.getElementById('trajectory-chart');
       const months = ['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-      const rocket = [861, 881, 901, 921, 1521, 2181, 2861, 3161, 3461, 3761, 4061, 4361, 4661];
-      const steady = [861, 871, 881, 891, 1071, 1271, 1491, 1731, 1981, 2241, 2521, 2821, 3141];
-      const maxY = 5000;
-      const W = 760, H = 270, padL = 58, padR = 24, padT = 20, padB = 34;
-      const plotW = W - padL - padR, plotH = H - padT - padB;
-      const x = i => padL + (i / 12) * plotW;
-      const y = v => padT + plotH - (v / maxY) * plotH;
-
-      let grid = '';
-      for (let v = 0; v <= 5000; v += 1000) {
-        grid += `<line x1="${padL}" y1="${y(v)}" x2="${W - padR}" y2="${y(v)}" stroke="var(--border)" stroke-width="1" />`;
-        grid += `<text x="${padL - 8}" y="${y(v) + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">RM ${v/1000}M</text>`;
+      const rocket = [861,881,901,921,1521,2181,2861,3161,3461,3761,4061,4361,4661];
+      const steady = [861,871,881,891,1071,1271,1491,1731,1981,2241,2521,2821,3141];
+      const W=760,H=270,padL=58,padR=24,padT=20,padB=34,maxY=5000;
+      const plotW=W-padL-padR, plotH=H-padT-padB;
+      const x = i => padL + (i/12)*plotW, y = v => padT + plotH - (v/maxY)*plotH;
+      let grid='';
+      for (let v=0; v<=5000; v+=1000){
+        grid += '<line x1="'+padL+'" y1="'+y(v)+'" x2="'+(W-padR)+'" y2="'+y(v)+'" stroke="var(--border)" stroke-width="1" />';
+        grid += '<text x="'+(padL-8)+'" y="'+(y(v)+4)+'" text-anchor="end" fill="var(--muted-foreground)" font-size="12">RM '+(v/1000)+'M</text>';
       }
-      const xLabels = months.map((m, i) =>
-        `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${m}</text>`
-      ).join('');
-      const pathOf = arr => arr.map((v, i) => `${i === 0 ? 'M' : 'L'} ${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
-      const quotaY = y(2500);
-      const dotsR = rocket.map((v, i) => (i===3||i===6||i===12) ? `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--chart-1)" />` : '').join('');
-      const dotsS = steady.map((v, i) => (i===3||i===10||i===12) ? `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--chart-2)" />` : '').join('');
-
-      svg.innerHTML = `
-        ${grid}
-        <line x1="${padL}" y1="${quotaY}" x2="${W - padR}" y2="${quotaY}" stroke="var(--error)" stroke-width="2" stroke-dasharray="6,5" />
-        <text x="${padL + 8}" y="${quotaY - 6}" fill="var(--error)" font-size="12" font-weight="600">AM Quota: RM 2.5M</text>
-        <path d="${pathOf(steady)}" fill="none" stroke="var(--chart-2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="${pathOf(rocket)}" fill="none" stroke="var(--chart-1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-        ${dotsR}${dotsS}
-        ${xLabels}
-        <text x="${x(6)}" y="${y(2861) - 10}" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="600">Jul AM</text>
-        <text x="${x(10)}" y="${y(2521) + 18}" text-anchor="middle" fill="var(--chart-2)" font-size="12" font-weight="600">Oct AM</text>`;
+      const xL = months.map((m,i) => '<text x="'+x(i)+'" y="'+(H-10)+'" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">'+m+'</text>').join('');
+      const pathOf = a => a.map((v,i) => (i===0?'M':'L')+' '+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+      const qy = y(2500);
+      svg.innerHTML = grid +
+        '<line x1="'+padL+'" y1="'+qy+'" x2="'+(W-padR)+'" y2="'+qy+'" stroke="var(--error)" stroke-width="2" stroke-dasharray="6,5" />' +
+        '<text x="'+(padL+8)+'" y="'+(qy-6)+'" fill="var(--error)" font-size="12" font-weight="600">AM Quota: RM 2.5M</text>' +
+        '<path d="'+pathOf(steady)+'" fill="none" stroke="var(--chart-2)" stroke-width="3" stroke-linecap="round" />' +
+        '<path d="'+pathOf(rocket)+'" fill="none" stroke="var(--chart-1)" stroke-width="3" stroke-linecap="round" />' + xL;
     }
 
-    const simA = document.getElementById('sim-a');
-    const simB = document.getElementById('sim-b');
+    const simA = document.getElementById('sim-a'), simB = document.getElementById('sim-b');
     [simA, simB].forEach(el => el.addEventListener('input', updateSimulator));
 
-    function updateSimulator() {
-      const a = +simA.value, b = +simB.value;
-      const totalAgents = a + b;
-      const salesA = a * 450000, salesB = b * 500000;
-      const totalSales = salesA + salesB;
-      const shortfall = 1638948.79;
-
-      document.getElementById('sim-a-val').textContent = `${a} agent${a === 1 ? '' : 's'}`;
-      document.getElementById('sim-b-val').textContent = `${b} agent${b === 1 ? '' : 's'}`;
-      document.getElementById('out-agents').textContent = `${totalAgents} agent${totalAgents === 1 ? '' : 's'}`;
-      document.getElementById('out-sales-a').textContent = `RM ${(salesA / 1e6).toFixed(2)}M`;
-      document.getElementById('out-sales-b').textContent = `RM ${(salesB / 1e6).toFixed(2)}M`;
-      document.getElementById('out-sales').textContent = `RM ${(totalSales / 1e6).toFixed(2)}M`;
-
-      const coverPct = Math.round((totalSales / shortfall) * 100);
-      document.getElementById('out-cover-pct').textContent = `${coverPct}%`;
+    function updateSimulator(){
+      const a = +simA.value, b = +simB.value, tot = a + b;
+      const sA = a*450000, sB = b*500000, tS = sA + sB, shortfall = 1638948.79;
+      document.getElementById('sim-a-val').textContent = a + ' agent' + (a===1?'':'s');
+      document.getElementById('sim-b-val').textContent = b + ' agent' + (b===1?'':'s');
+      document.getElementById('out-agents').textContent = tot + ' agent' + (tot===1?'':'s');
+      document.getElementById('out-sales-a').textContent = 'RM ' + (sA/1e6).toFixed(2) + 'M';
+      document.getElementById('out-sales-b').textContent = 'RM ' + (sB/1e6).toFixed(2) + 'M';
+      document.getElementById('out-sales').textContent = 'RM ' + (tS/1e6).toFixed(2) + 'M';
+      const cp = Math.round((tS/shortfall)*100);
+      document.getElementById('out-cover-pct').textContent = cp + '%';
       const bar = document.getElementById('out-cover-bar');
-      bar.style.width = `${Math.min(100, coverPct)}%`;
-      bar.style.backgroundColor = coverPct >= 100 ? 'var(--success)' : coverPct >= 75 ? 'var(--warning)' : 'var(--chart-1)';
-
+      bar.style.width = Math.min(100, cp) + '%';
+      bar.style.backgroundColor = cp >= 100 ? 'var(--success)' : cp >= 75 ? 'var(--warning)' : 'var(--chart-1)';
       const badge = document.getElementById('sim-am-badge');
-      if (totalSales >= shortfall) {
-        badge.textContent = 'AM Quota Covered in Q2!';
-        badge.style.backgroundColor = 'var(--success)'; badge.style.color = '#fff';
-      } else {
-        badge.textContent = `RM ${Math.round((shortfall - totalSales)/1000).toLocaleString()}k left for Q3`;
-        badge.style.backgroundColor = 'var(--secondary)'; badge.style.color = 'var(--secondary-foreground)';
-      }
-
-      const r2bEl = document.getElementById('out-r2b-tag');
-      r2bEl.textContent = totalAgents >= 6 ? `${totalAgents} / 6 R2B Met` : `${totalAgents} / 6 R2B`;
-      r2bEl.style.color = totalAgents >= 6 ? 'var(--success)' : 'var(--warning)';
-
+      if (tS >= shortfall){ badge.textContent = 'AM Quota Covered in Q2!'; badge.style.backgroundColor='var(--success)'; badge.style.color='#fff'; }
+      else { badge.textContent = 'RM ' + Math.round((shortfall-tS)/1000).toLocaleString() + 'k left for Q3'; badge.style.backgroundColor='var(--secondary)'; badge.style.color='var(--secondary-foreground)'; }
+      const r = document.getElementById('out-r2b-tag');
+      r.textContent = tot >= 6 ? tot + ' / 6 R2B Met' : tot + ' / 6 R2B';
+      r.style.color = tot >= 6 ? 'var(--success)' : 'var(--warning)';
       const svg = document.getElementById('coverage-chart');
       const items = [
-        { label:'Track A (450k×' + a + ')', val:salesA, color:'var(--chart-2)' },
-        { label:'Track B (500k×' + b + ')', val:salesB, color:'var(--chart-1)' },
-        { label:'Total Q2 Team', val:totalSales, color: totalSales >= shortfall ? 'var(--success)' : 'var(--chart-3)' },
-        { label:'AM Shortfall', val:shortfall, color:'var(--error)' }
+        { label:'Track A', val:sA, color:'var(--chart-2)' },
+        { label:'Track B', val:sB, color:'var(--chart-1)' },
+        { label:'Total Q2', val:tS, color: tS>=shortfall ? 'var(--success)' : 'var(--chart-3)' },
+        { label:'Shortfall', val:shortfall, color:'var(--error)' }
       ];
-      const maxVal = Math.max(2000000, ...items.map(d => d.val));
-      const W = 560, H = 175, padL = 16, padR = 16, padB = 30, padT = 28;
-      const bw = 102, gap = (W - padL - padR - bw * 4) / 3;
-      const plotH = H - padT - padB;
-      svg.innerHTML = `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--border)" stroke-width="1" />` +
-        items.map((d, i) => {
-          const x = padL + i * (bw + gap);
-          const h = Math.max(4, (d.val / maxVal) * plotH);
-          const y = H - padB - h;
-          return `
-            <rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="8" fill="${d.color}" opacity="0.9" />
-            <text x="${x + bw/2}" y="${y - 6}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">RM ${(d.val / 1e6).toFixed(2)}M</text>
-            <text x="${x + bw/2}" y="${H - 10}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${d.label}</text>`;
+      const maxV = Math.max(2000000, ...items.map(d=>d.val));
+      const W=560,H=175,padL=16,padR=16,padT=28,padB=30,bw=102;
+      const gap=(W-padL-padR-bw*4)/3, plotH=H-padT-padB;
+      svg.innerHTML = '<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="var(--border)" stroke-width="1" />' +
+        items.map((d,i) => {
+          const xx = padL + i*(bw+gap), h = Math.max(4,(d.val/maxV)*plotH), yy = H-padB-h;
+          return '<rect x="'+xx+'" y="'+yy+'" width="'+bw+'" height="'+h+'" rx="8" fill="'+d.color+'" opacity="0.9" />' +
+            '<text x="'+(xx+bw/2)+'" y="'+(yy-6)+'" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">RM '+(d.val/1e6).toFixed(2)+'M</text>' +
+            '<text x="'+(xx+bw/2)+'" y="'+(H-10)+'" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">'+d.label+'</text>';
         }).join('');
     }
 
-    renderCourses();
-    renderTracker();
-    drawTrajectoryChart();
-    updateSimulator();
+    renderCourses(); renderTracker(); drawTrajectoryChart(); updateSimulator();
   </script>
 
   <script>
   (function(){
-    /* ===== SETTINGS — edit these three lines only ===== */
-    const API          = "";                        // paste your Apps Script /exec URL here
-    const MY_WHATSAPP  = "60166131318";
-    const MY_EMAIL     = "hoogeeyao02@gmail.com";
-    /* ================================================= */
+    /* ===== 只改这三行 ===== */
+    const API         = "";
+    const MY_WHATSAPP = "60166131318";
+    const MY_EMAIL    = "hoogeeyao02@gmail.com";
+    /* ==================== */
 
     const USERS = {
       "SY": { pin:"1990", name:"Kwong Sheng Yang", role:"Branch Manager" },
@@ -789,56 +535,39 @@
       "GY": { pin:"2002", name:"Hoo Gee Yao",      role:"UTC-AS (Owner)" }
     };
 
-    const Q = [
-      ["q1","Downline EPF weighting — 100% or 50% toward the RM 1,638,949 Group Quota?"],
-      ["q2","Courses & BEE — remaining classes below ETL2, earliest Q1 BEE date, exemption possible?"],
-      ["q3","Q2 Team Challenge (Track A 150k/mo · Track B 500k/qtr) — workable? FIMM/PM compliant?"],
-      ["q4","Rise & Race 3.1M Core NSC + 5 QNIs by 26 Mar — workable? What would you adjust?"],
-      ["q5","28 Dec opening NAV, 20% redemption cap, Q1 cut-offs — anything to correct?"],
-      ["q6","Other guidance, priorities or checkpoints you want set"]
-    ];
-
-    const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const fmt = d => { try { return new Date(d).toLocaleString('en-GB'); } catch(e){ return String(d); } };
 
-    function send(payload){
+    function send(p){
       if (!API) return;
-      fetch(API, { method:'POST', mode:'no-cors',
-        headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body: JSON.stringify(payload) }).catch(()=>{});
+      fetch(API, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(p) }).catch(()=>{});
     }
 
-    /* ---------- sign-in ---------- */
     const gate = document.createElement('div');
     gate.style.cssText = 'position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#c8102e 0%,#a60d26 60%,#7a2230 100%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:inherit';
-    gate.innerHTML = `
-      <div style="background:#fff;border-radius:18px;padding:28px;max-width:360px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.35)">
-        <h2 style="margin:0 0 4px;font-size:18px;font-weight:700;color:#1a1416">2027 Career Roadmap</h2>
-        <p style="margin:0 0 18px;font-size:12px;color:#6b5558">Hoo Gee Yao · UTC-AS · Review Pack</p>
-        <label style="font-size:12px;font-weight:600;color:#1a1416">User ID</label>
-        <input id="g-id" autocomplete="off" placeholder="Enter your User ID" style="width:100%;box-sizing:border-box;margin:5px 0 12px;padding:10px;border:1px solid #f0d4d6;border-radius:9px;font-size:14px;text-transform:uppercase" />
-        <label style="font-size:12px;font-weight:600;color:#1a1416">Password</label>
-        <input id="g-pin" type="password" placeholder="••••" style="width:100%;box-sizing:border-box;margin:5px 0 14px;padding:10px;border:1px solid #f0d4d6;border-radius:9px;font-size:14px" />
-        <button id="g-go" style="width:100%;padding:11px;border:0;border-radius:9px;background:#c8102e;color:#fff;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit">Enter</button>
-        <p id="g-err" style="display:none;margin:10px 0 0;font-size:12px;color:#9c0c24">Wrong User ID or password.</p>
-      </div>`;
+    gate.innerHTML =
+      '<div style="background:#fff;border-radius:18px;padding:28px;max-width:360px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.35)">' +
+      '<h2 style="margin:0 0 4px;font-size:18px;font-weight:700;color:#1a1416">2027 Career Roadmap</h2>' +
+      '<p style="margin:0 0 18px;font-size:12px;color:#6b5558">Hoo Gee Yao · UTC-AS · Review Pack</p>' +
+      '<label style="font-size:12px;font-weight:600;color:#1a1416">User ID</label>' +
+      '<input id="g-id" autocomplete="off" placeholder="Enter your User ID" style="width:100%;box-sizing:border-box;margin:5px 0 12px;padding:10px;border:1px solid #f0d4d6;border-radius:9px;font-size:14px;text-transform:uppercase" />' +
+      '<label style="font-size:12px;font-weight:600;color:#1a1416">Password</label>' +
+      '<input id="g-pin" type="password" placeholder="••••" style="width:100%;box-sizing:border-box;margin:5px 0 14px;padding:10px;border:1px solid #f0d4d6;border-radius:9px;font-size:14px" />' +
+      '<button id="g-go" style="width:100%;padding:11px;border:0;border-radius:9px;background:#c8102e;color:#fff;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit">Enter</button>' +
+      '<p id="g-err" style="display:none;margin:10px 0 0;font-size:12px;color:#9c0c24">Wrong User ID or password.</p></div>';
     document.body.appendChild(gate);
     document.body.style.overflow = 'hidden';
 
     function tryLogin(){
-      const id  = (document.getElementById('g-id').value || '').trim().toUpperCase();
-      const pin = (document.getElementById('g-pin').value || '').trim();
-      if (USERS[id] && USERS[id].pin === pin) {
-        gate.remove(); document.body.style.overflow = ''; start(id);
-      } else {
-        document.getElementById('g-err').style.display = 'block';
-      }
+      const id = (document.getElementById('g-id').value||'').trim().toUpperCase();
+      const pin = (document.getElementById('g-pin').value||'').trim();
+      if (USERS[id] && USERS[id].pin === pin){ gate.remove(); document.body.style.overflow=''; start(id); }
+      else document.getElementById('g-err').style.display = 'block';
     }
     document.getElementById('g-go').onclick = tryLogin;
     gate.addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
     document.getElementById('g-id').focus();
 
-    /* ---------- after login ---------- */
     function start(uid){
       const u = USERS[uid];
       send({ action:'event', uid, name:u.name, role:u.role, event:'logged in' });
@@ -846,77 +575,90 @@
       const tag = document.createElement('div');
       tag.className = 'no-print';
       tag.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:900;display:flex;align-items:center;gap:8px;background:#1a1416;color:#fff;padding:7px 9px 7px 15px;border-radius:999px;font-size:11px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.3)';
-      const who = document.createElement('span');
-      who.textContent = u.name + ' · ' + u.role;
-      const out = document.createElement('button');
-      out.textContent = 'Log out';
+      const who = document.createElement('span'); who.textContent = u.name;
+      const out = document.createElement('button'); out.textContent = 'Log out';
       out.style.cssText = 'border:0;border-radius:999px;background:#c8102e;color:#fff;font-weight:600;font-size:11px;padding:5px 11px;cursor:pointer;font-family:inherit';
-      out.onclick = () => {
-        send({ action:'event', uid, name:u.name, role:u.role, event:'logged out' });
-        setTimeout(() => location.reload(), 500);
-      };
+      out.onclick = () => { send({ action:'event', uid, name:u.name, role:u.role, event:'logged out' }); setTimeout(()=>location.reload(), 500); };
       tag.appendChild(who); tag.appendChild(out);
       document.body.appendChild(tag);
 
-      const host = document.getElementById('tab-branch') || document.body;
-      buildDiscussion(host, uid, u);
-      if (uid !== 'GY') buildForm(host, uid, u);
+      const host = document.getElementById('tab-branch');
+      buildChat(host, uid, u);
       if (uid === 'GY') buildAccessLog(host);
     }
 
-    /* ---------- discussion & Q&A ---------- */    function buildDiscussion(host, uid, u){
+    function buildChat(host, uid, u){
       const wrap = document.createElement('div');
       wrap.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3';
-      wrap.innerHTML = `
-        <div id="dz" style="min-height:300px;max-height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:4px"></div>
-        <div style="display:flex;gap:8px;align-items:flex-end;border-top:1px solid var(--border);padding-top:14px">
-          <textarea id="dtext" rows="2" placeholder="Type a message..." style="flex:1;box-sizing:border-box;padding:11px 13px;border:1px solid var(--border);border-radius:14px;font-size:13px;background:var(--content);color:var(--foreground);resize:none;font-family:inherit"></textarea>
-          <button id="dsend" style="padding:11px 20px;border:0;border-radius:14px;background:#c8102e;color:#fff;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap">Send</button>
-        </div>`;
+      wrap.innerHTML =
+        '<div id="dz" style="min-height:320px;max-height:480px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:4px"></div>' +
+        '<div style="display:flex;gap:8px;align-items:flex-end;border-top:1px solid var(--border);padding-top:14px">' +
+        '<textarea id="dtext" rows="2" placeholder="Type a message..." style="flex:1;box-sizing:border-box;padding:11px 13px;border:1px solid var(--border);border-radius:14px;font-size:13px;background:var(--content);color:var(--foreground);resize:none;font-family:inherit"></textarea>' +
+        '<button id="dsend" style="padding:11px 20px;border:0;border-radius:14px;background:#c8102e;color:#fff;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap">Send</button></div>';
       host.appendChild(wrap);
 
-      const LOCAL = 'hgy_local_comments';
-      function localRows(){ try { return JSON.parse(localStorage.getItem(LOCAL) || '[]'); } catch(e){ return []; } }
+      const LOCAL = 'hgy_chat';
+      const localRows = () => { try { return JSON.parse(localStorage.getItem(LOCAL)||'[]'); } catch(e){ return []; } };
 
       function render(rows){
         const z = document.getElementById('dz');
-        if (!rows.length) {
-          z.innerHTML = '<p style="font-size:12px;color:var(--muted-foreground);margin:auto">No messages yet.</p>';
-          return;
-        }
+        if (!rows.length){ z.innerHTML = '<p style="font-size:12px;color:var(--muted-foreground);margin:auto">No messages yet.</p>'; return; }
         z.innerHTML = rows.map(r => {
           const mine = r[1] === uid;
-          return `<div style="display:flex;flex-direction:column;align-items:${mine ? 'flex-end' : 'flex-start'}">
-            <div style="font-size:10px;font-weight:700;color:var(--muted-foreground);margin:0 6px 3px">${esc(r[2])} · ${esc(fmt(r[0]))}</div>
-            <div style="max-width:78%;padding:10px 14px;border-radius:16px;font-size:13px;white-space:pre-wrap;word-break:break-word;background:${mine ? '#c8102e' : 'var(--content)'};color:${mine ? '#fff' : 'var(--foreground)'};border:1px solid ${mine ? '#c8102e' : 'var(--border)'}">${esc(r[5])}</div>
-          </div>`;
+          return '<div style="display:flex;flex-direction:column;align-items:' + (mine?'flex-end':'flex-start') + '">' +
+            '<div style="font-size:10px;font-weight:700;color:var(--muted-foreground);margin:0 6px 3px">' + esc(r[2]) + ' · ' + esc(fmt(r[0])) + '</div>' +
+            '<div style="max-width:78%;padding:10px 14px;border-radius:16px;font-size:13px;white-space:pre-wrap;word-break:break-word;background:' + (mine?'#c8102e':'var(--content)') + ';color:' + (mine?'#fff':'var(--foreground)') + ';border:1px solid ' + (mine?'#c8102e':'var(--border)') + '">' + esc(r[5]) + '</div></div>';
         }).join('');
         z.scrollTop = z.scrollHeight;
       }
 
       function load(){
-        if (!API) { render(localRows()); return; }
-        fetch(API + '?want=comments').then(r => r.json()).then(render).catch(() => render(localRows()));
+        if (!API){ render(localRows()); return; }
+        fetch(API + '?want=comments').then(r=>r.json()).then(render).catch(()=>render(localRows()));
       }
 
       function post(){
-        const t = document.getElementById('dtext');
-        const txt = t.value.trim();
+        const t = document.getElementById('dtext'), txt = t.value.trim();
         if (!txt) return;
         const row = [new Date().toISOString(), uid, u.name, u.role, 'Chat', txt];
         const all = localRows(); all.push(row);
         try { localStorage.setItem(LOCAL, JSON.stringify(all)); } catch(e){}
         send({ action:'comment', uid, name:u.name, role:u.role, topic:'Chat', text:txt });
-        t.value = '';
-        render(all);
+        t.value = ''; render(all);
         if (API) setTimeout(load, 1500);
       }
 
       document.getElementById('dsend').onclick = post;
       document.getElementById('dtext').addEventListener('keydown', e => {
-        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); post(); }
+        if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); post(); }
       });
-
       load();
       if (API) setInterval(load, 15000);
     }
+
+    function buildAccessLog(host){
+      const wrap = document.createElement('div');
+      wrap.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3';
+      wrap.innerHTML =
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+        '<h2 style="font-size:16px;font-weight:700;margin:0">Access Log (Owner Only)</h2>' +
+        '<button id="log-refresh" style="padding:7px 14px;border:1px solid var(--border);border-radius:9px;background:var(--content);color:var(--foreground);font-weight:600;font-size:11px;cursor:pointer;font-family:inherit">Refresh</button></div>' +
+        '<div id="log-body" style="font-size:12px;color:var(--muted-foreground)">Loading…</div>';
+      host.appendChild(wrap);
+      function load(){
+        const b = document.getElementById('log-body');
+        if (!API){ b.textContent = 'Not connected. Add your Apps Script URL to the API setting to record sign-ins.'; return; }
+        b.textContent = 'Loading…';
+        fetch(API + '?want=log').then(r=>r.json()).then(rows => {
+          if (!rows.length){ b.textContent = 'No activity recorded yet.'; return; }
+          b.innerHTML = '<div style="max-height:300px;overflow-y:auto"><table style="width:100%;font-size:12px;border-collapse:collapse"><tr style="text-align:left;color:var(--muted-foreground)"><th style="padding:6px 4px">When</th><th style="padding:6px 4px">Who</th><th style="padding:6px 4px">Action</th></tr>' +
+            rows.slice().reverse().map(r => '<tr style="border-top:1px solid var(--border)"><td style="padding:6px 4px">' + esc(fmt(r[0])) + '</td><td style="padding:6px 4px;font-weight:600;color:var(--foreground)">' + esc(r[2]) + '</td><td style="padding:6px 4px">' + esc(r[4]) + '</td></tr>').join('') + '</table></div>';
+        }).catch(()=>{ b.textContent = 'Could not reach the log.'; });
+      }
+      document.getElementById('log-refresh').onclick = load;
+      load();
+    }
+  })();
+  </script>
+</body>
+</html>
