@@ -490,27 +490,26 @@
       </div>
     </section>
 
-    <!-- TAB 4 -->
+       <!-- TAB 4 -->
     <section id="tab-branch" class="tab-panel hidden space-y-5">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-          <div>
-            <h2 class="text-lg font-bold">Branch Manager &amp; Upline Review</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Alignment agenda for <strong>Monday, 28 December 2026</strong> — confirm requirements &amp; agree on tracking checkpoints</p>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-bold">2027 Official Campaign Dates</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 text-xs">
+          <div class="divide-y divide-[var(--border)] tabular-nums">
+            <div class="py-2 flex justify-between gap-2"><span class="font-medium">Kick Start P1 (45% / 25%)</span><span class="text-[var(--muted-foreground)]">29 Dec – 25 Jan (proc. 26 Feb)</span></div>
+            <div class="py-2 flex justify-between gap-2"><span class="font-medium">Kick Start P2 (43% / 23%)</span><span class="text-[var(--muted-foreground)]">26 Jan – 26 Feb (proc. 26 Mar)</span></div>
+            <div class="py-2 flex justify-between gap-2"><span class="font-medium">Kick Start P3 (42% / 22%)</span><span class="text-[var(--muted-foreground)]">27 Feb – 26 Mar (proc. 30 Apr)</span></div>
+            <div class="py-2 flex justify-between gap-2"><span class="font-medium">Kick Start P4 (40% / 20%)</span><span class="text-[var(--muted-foreground)]">27 Mar – 30 Apr (proc. 28 May)</span></div>
           </div>
-          <span class="px-2.5 py-1 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)]">UTC-AS → UTC-AM</span>
+          <div class="divide-y divide-[var(--border)] tabular-nums">
+            <div class="py-2 flex justify-between gap-2"><span class="font-medium">PRC Campaign (150%→50%)</span><span class="text-[var(--muted-foreground)]">1 Jan – 30 Apr (RM 15k+/period)</span></div>
+            <div class="py-2 flex justify-between gap-2"><span class="font-medium">Rise &amp; Race (3.1M / 3.0M min)</span><span class="text-[var(--muted-foreground)]">29 Dec 2026 – 26 Mar 2027</span></div>
+            <div class="py-2 flex justify-between gap-2"><span class="font-medium">R2B Pro (6 QNRs, excl. own)</span><span class="text-[var(--muted-foreground)]">1 Jan – 30 Jun 2027</span></div>
+            <div class="py-2 flex justify-between gap-2"><span class="font-medium">39th NSC / AM &amp; AS Incentive</span><span class="text-[var(--muted-foreground)]">29 Dec 2026 – 27 Dec 2027</span></div>
+          </div>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2.5">
-                        <h3 class="text-sm font-bold">Open Discussion — Ask Anything</h3>
-            <p class="text-[var(--muted-foreground)]">
-              This is an open thread for all three of us. Post any question, correction or suggestion in the box below, and anyone can reply to anyone. No fixed agenda — raise whatever you think matters.
-            </p>
-            <p class="text-[var(--muted-foreground)]">Pick a topic from the dropdown so replies stay easy to follow. Every post shows who wrote it and when.</p>
-            </ol>
-          </div>
-
+      </div>
+    </section>
           <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2.5">
             <h3 class="text-sm font-bold">2027 Official Campaign Dates</h3>
             <div class="divide-y divide-[var(--border)] tabular-nums">
@@ -873,25 +872,15 @@
       if (uid === 'GY') buildAccessLog(host);
     }
 
-    /* ---------- discussion & Q&A ---------- */
-    function buildDiscussion(host, uid, u){
+    /* ---------- discussion & Q&A ---------- */    function buildDiscussion(host, uid, u){
       const wrap = document.createElement('div');
-      wrap.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4';
+      wrap.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3';
       wrap.innerHTML = `
-        <div>
-          <h2 style="font-size:16px;font-weight:700;margin:0">Discussion &amp; Q&amp;A</h2>
-          <p style="font-size:12px;color:var(--muted-foreground);margin:4px 0 0">
-            Shared between Branch Manager, Upline and Gee Yao — everyone sees every reply.
-            ${API ? '' : '<strong style="color:var(--warning)">Offline mode: comments stay on this device only.</strong>'}
-          </p>
-        </div>
-        <div id="dz" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px"></div>
-        <select id="dtopic" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:9px;font-size:12px;background:var(--content);color:var(--foreground)">
-          <option>General</option><option>EPF weighting</option><option>Courses &amp; BEE</option>
-          <option>Q2 Team Challenge</option><option>Rise &amp; Race 3.1M</option><option>NAV &amp; cut-offs</option>
-        </select>
-        <textarea id="dtext" rows="3" placeholder="Write a comment or question..." style="width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--border);border-radius:9px;font-size:12px;background:var(--content);color:var(--foreground)"></textarea>
-        <button id="dsend" style="padding:10px 18px;border:0;border-radius:9px;background:#c8102e;color:#fff;font-weight:600;font-size:12px;cursor:pointer;font-family:inherit">Post comment</button>`;
+        <div id="dz" style="min-height:300px;max-height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:4px"></div>
+        <div style="display:flex;gap:8px;align-items:flex-end;border-top:1px solid var(--border);padding-top:14px">
+          <textarea id="dtext" rows="2" placeholder="Type a message..." style="flex:1;box-sizing:border-box;padding:11px 13px;border:1px solid var(--border);border-radius:14px;font-size:13px;background:var(--content);color:var(--foreground);resize:none;font-family:inherit"></textarea>
+          <button id="dsend" style="padding:11px 20px;border:0;border-radius:14px;background:#c8102e;color:#fff;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap">Send</button>
+        </div>`;
       host.appendChild(wrap);
 
       const LOCAL = 'hgy_local_comments';
@@ -899,13 +888,16 @@
 
       function render(rows){
         const z = document.getElementById('dz');
-        if (!rows.length) { z.innerHTML = '<p style="font-size:12px;color:var(--muted-foreground)">No comments yet.</p>'; return; }
+        if (!rows.length) {
+          z.innerHTML = '<p style="font-size:12px;color:var(--muted-foreground);margin:auto">No messages yet.</p>';
+          return;
+        }
         z.innerHTML = rows.map(r => {
           const mine = r[1] === uid;
-          return `<div style="border:1px solid var(--border);border-radius:12px;padding:11px;background:${mine ? '#fdf0f0' : 'var(--content)'}">
-            <div style="font-size:11px;font-weight:700;color:#c8102e">${esc(r[2])} · ${esc(r[3])}
-              <span style="color:var(--muted-foreground);font-weight:500"> · ${esc(fmt(r[0]))} · ${esc(r[4])}</span></div>
-            <div style="font-size:12px;margin-top:5px;white-space:pre-wrap">${esc(r[5])}</div></div>`;
+          return `<div style="display:flex;flex-direction:column;align-items:${mine ? 'flex-end' : 'flex-start'}">
+            <div style="font-size:10px;font-weight:700;color:var(--muted-foreground);margin:0 6px 3px">${esc(r[2])} · ${esc(fmt(r[0]))}</div>
+            <div style="max-width:78%;padding:10px 14px;border-radius:16px;font-size:13px;white-space:pre-wrap;word-break:break-word;background:${mine ? '#c8102e' : 'var(--content)'};color:${mine ? '#fff' : 'var(--foreground)'};border:1px solid ${mine ? '#c8102e' : 'var(--border)'}">${esc(r[5])}</div>
+          </div>`;
         }).join('');
         z.scrollTop = z.scrollHeight;
       }
@@ -915,106 +907,24 @@
         fetch(API + '?want=comments').then(r => r.json()).then(render).catch(() => render(localRows()));
       }
 
-      document.getElementById('dsend').onclick = () => {
+      function post(){
         const t = document.getElementById('dtext');
         const txt = t.value.trim();
         if (!txt) return;
-        const topic = document.getElementById('dtopic').value;
-        const row = [new Date().toISOString(), uid, u.name, u.role, topic, txt];
+        const row = [new Date().toISOString(), uid, u.name, u.role, 'Chat', txt];
         const all = localRows(); all.push(row);
         try { localStorage.setItem(LOCAL, JSON.stringify(all)); } catch(e){}
-        send({ action:'comment', uid, name:u.name, role:u.role, topic, text:txt });
+        send({ action:'comment', uid, name:u.name, role:u.role, topic:'Chat', text:txt });
         t.value = '';
         render(all);
         if (API) setTimeout(load, 1500);
-      };
+      }
 
-      load();
-      if (API) setInterval(load, 20000);
-    }
-
-    /* ---------- structured feedback form ---------- */
-    function buildForm(host, uid, u){
-      const KEY = 'hgy_fb_' + uid;
-      const box = document.createElement('div');
-      box.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4';
-      box.innerHTML =
-        `<div><h2 style="font-size:16px;font-weight:700;margin:0">Structured Feedback — ${esc(u.name)}</h2>
-         <p style="font-size:12px;color:var(--muted-foreground);margin:4px 0 0">Answer what's relevant, then send. Drafts save in this browser.</p></div>` +
-        Q.map(([k, label]) =>
-          `<div><label style="display:block;font-size:12px;font-weight:600;margin-bottom:5px">${esc(label)}</label>
-           <textarea data-fb="${k}" rows="2" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid var(--border);border-radius:9px;font-size:12px;background:var(--content);color:var(--foreground)"></textarea></div>`).join('') +
-        `<div><label style="display:block;font-size:12px;font-weight:600;margin-bottom:5px">Overall verdict</label>
-          <select data-fb="verdict" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:9px;font-size:12px;background:var(--content);color:var(--foreground)">
-            <option value="">— select —</option><option>Approved as proposed</option>
-            <option>Approved with changes</option><option>Needs rework</option><option>Discuss on 28 Dec</option>
-          </select></div>
-         <div style="display:flex;gap:8px;flex-wrap:wrap">
-           <button id="fb-wa" style="padding:10px 16px;border:0;border-radius:9px;background:#0f7a4a;color:#fff;font-weight:600;font-size:12px;cursor:pointer;font-family:inherit">Send via WhatsApp</button>
-           <button id="fb-mail" style="padding:10px 16px;border:0;border-radius:9px;background:#c8102e;color:#fff;font-weight:600;font-size:12px;cursor:pointer;font-family:inherit">Send via Email</button>
-           <button id="fb-copy" style="padding:10px 16px;border:1px solid var(--border);border-radius:9px;background:var(--content);color:var(--foreground);font-weight:600;font-size:12px;cursor:pointer;font-family:inherit">Copy text</button>
-         </div>`;
-      host.appendChild(box);
-
-      let saved = {};
-      try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
-      box.querySelectorAll('[data-fb]').forEach(el => {
-        if (saved[el.dataset.fb]) el.value = saved[el.dataset.fb];
-        el.addEventListener('input', () => {
-          const d = {}; box.querySelectorAll('[data-fb]').forEach(x => d[x.dataset.fb] = x.value);
-          try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){}
-        });
+      document.getElementById('dsend').onclick = post;
+      document.getElementById('dtext').addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); post(); }
       });
 
-      function compose(){
-        const g = k => (box.querySelector('[data-fb="' + k + '"]').value || '').trim();
-        let t = `2027 ROADMAP REVIEW\nFrom: ${u.name} (${u.role})\nDate: ${new Date().toLocaleString('en-GB')}\nVerdict: ${g('verdict') || '(not set)'}\n`;
-        Q.forEach(([k, label], i) => { const v = g(k); if (v) t += `\n${i+1}. ${label}\n> ${v}\n`; });
-        return t;
-      }
-
-      document.getElementById('fb-wa').onclick = () => {
-        send({ action:'event', uid, name:u.name, role:u.role, event:'sent feedback (WhatsApp)' });
-        window.open('https://wa.me/' + MY_WHATSAPP + '?text=' + encodeURIComponent(compose()), '_blank');
-      };
-      document.getElementById('fb-mail').onclick = () => {
-        send({ action:'event', uid, name:u.name, role:u.role, event:'sent feedback (email)' });
-        window.location.href = 'mailto:' + MY_EMAIL + '?subject=' + encodeURIComponent('2027 Roadmap Review — ' + u.name) + '&body=' + encodeURIComponent(compose());
-      };
-      document.getElementById('fb-copy').onclick = () => {
-        navigator.clipboard.writeText(compose()).then(() => alert('Copied — paste it to Gee Yao.'));
-      };
-    }
-
-    /* ---------- access log (owner only) ---------- */
-    function buildAccessLog(host){
-      const wrap = document.createElement('div');
-      wrap.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3';
-      wrap.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 style="font-size:16px;font-weight:700;margin:0">Access Log (Owner Only)</h2>
-          <button id="log-refresh" style="padding:7px 14px;border:1px solid var(--border);border-radius:9px;background:var(--content);color:var(--foreground);font-weight:600;font-size:11px;cursor:pointer;font-family:inherit">Refresh</button>
-        </div>
-        <div id="log-body" style="font-size:12px;color:var(--muted-foreground)">Loading…</div>`;
-      host.appendChild(wrap);
-
-      function load(){
-        const b = document.getElementById('log-body');
-        if (!API) { b.innerHTML = 'Not connected. Add your Apps Script URL to the <code>API</code> setting to record who signs in and when.'; return; }
-        b.textContent = 'Loading…';
-        fetch(API + '?want=log').then(r => r.json()).then(rows => {
-          if (!rows.length) { b.textContent = 'No activity recorded yet.'; return; }
-          b.innerHTML = '<div style="max-height:300px;overflow-y:auto"><table style="width:100%;font-size:12px;border-collapse:collapse">' +
-            '<tr style="text-align:left;color:var(--muted-foreground)"><th style="padding:6px 4px">When</th><th style="padding:6px 4px">Who</th><th style="padding:6px 4px">Role</th><th style="padding:6px 4px">Action</th></tr>' +
-            rows.slice().reverse().map(r =>
-              `<tr style="border-top:1px solid var(--border)"><td style="padding:6px 4px">${esc(fmt(r[0]))}</td><td style="padding:6px 4px;font-weight:600;color:var(--foreground)">${esc(r[2])}</td><td style="padding:6px 4px">${esc(r[3])}</td><td style="padding:6px 4px">${esc(r[4])}</td></tr>`
-            ).join('') + '</table></div>';
-        }).catch(() => { b.textContent = 'Could not reach the log.'; });
-      }
-      document.getElementById('log-refresh').onclick = load;
       load();
+      if (API) setInterval(load, 15000);
     }
-  })();
-  </script>
-</body>
-</html>
