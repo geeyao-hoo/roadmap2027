@@ -853,3 +853,108 @@
   </script>
 </body>
 </html>
+<script>
+(function(){
+  const MY_WHATSAPP = "60166131318"; // ← replace with your number, no + and no spaces
+  const MY_EMAIL    = "hoogeeyao02@gmail.com"; // ← replace with your email
+
+  const USERS = {
+    "SY": { pin:"0000", name:"Kwong Sheng Yang", role:"Branch Manager" },
+    "SK": { pin:"0000", name:"Hoo Saw Kar",      role:"Upline" },
+    "GY": { pin:"0000", name:"Hoo Gee Yao",      role:"UTC-AS (Owner)" }
+  };
+
+  const Q = [
+    ["q1","Downline EPF weighting — 100% or 50% toward the RM 1,638,949 Group Quota?"],
+    ["q2","Courses & BEE — remaining classes below ETL2, earliest Q1 BEE date, exemption possible?"],
+    ["q3","Q2 Team Challenge (Track A 150k/mo · Track B 500k/qtr) — workable? FIMM/PM compliant?"],
+    ["q4","Rise & Race 3.1M Core NSC + 5 QNIs by 26 Mar — workable? What would you adjust?"],
+    ["q5","28 Dec opening NAV, 20% redemption cap, Q1 cut-offs — anything to correct?"],
+    ["q6","Other guidance, priorities or checkpoints you want set"]
+  ];
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const K = u => 'hgy_fb_' + u;
+
+  // ---------- sign-in overlay ----------
+  const gate = document.createElement('div');
+  gate.style.cssText = 'position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#4338ca,#6d28d9 55%,#0891b2);display:flex;align-items:center;justify-content:center;padding:20px;font-family:inherit';
+  gate.innerHTML = `
+    <div style="background:#fff;border-radius:18px;padding:28px;max-width:360px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)">
+      <h2 style="margin:0 0 4px;font-size:18px;font-weight:700;color:#121829">2027 Career Roadmap</h2>
+      <p style="margin:0 0 18px;font-size:12px;color:#52607d">Hoo Gee Yao · UTC-AS · Review Pack</p>
+      <label style="font-size:12px;font-weight:600;color:#121829">User ID</label>
+      <input id="g-id" placeholder="SY / SK / GY" style="width:100%;box-sizing:border-box;margin:5px 0 12px;padding:10px;border:1px solid #d4ddf2;border-radius:9px;font-size:14px;text-transform:uppercase" />
+      <label style="font-size:12px;font-weight:600;color:#121829">Password</label>
+      <input id="g-pin" type="password" placeholder="••••" style="width:100%;box-sizing:border-box;margin:5px 0 14px;padding:10px;border:1px solid #d4ddf2;border-radius:9px;font-size:14px" />
+      <button id="g-go" style="width:100%;padding:11px;border:0;border-radius:9px;background:#4338ca;color:#fff;font-weight:600;font-size:14px;cursor:pointer">Enter</button>
+      <p id="g-err" style="display:none;margin:10px 0 0;font-size:12px;color:#e11d48">Wrong User ID or password.</p>
+    </div>`;
+  document.body.appendChild(gate);
+  document.body.style.overflow = 'hidden';
+
+  function tryLogin(){
+    const id = (document.getElementById('g-id').value||'').trim().toUpperCase();
+    const pin = (document.getElementById('g-pin').value||'').trim();
+    if (USERS[id] && USERS[id].pin === pin) { gate.remove(); document.body.style.overflow=''; start(id); }
+    else document.getElementById('g-err').style.display = 'block';
+  }
+  document.getElementById('g-go').onclick = tryLogin;
+  gate.addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
+  document.getElementById('g-id').focus();
+
+  // ---------- feedback panel ----------
+  function start(uid){
+    const u = USERS[uid];
+
+    const tag = document.createElement('div');
+    tag.style.cssText = 'position:fixed;top:10px;right:12px;z-index:900;background:#121829;color:#fff;padding:6px 13px;border-radius:999px;font-size:11px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)';
+    tag.textContent = u.name + ' · ' + u.role;
+    document.body.appendChild(tag);
+
+    if (uid === 'GY') return; // owner doesn't need the form
+
+    const box = document.createElement('div');
+    box.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4';
+    box.style.marginTop = '20px';
+    box.innerHTML =
+      `<div><h2 style="font-size:16px;font-weight:700;margin:0">Feedback Form — ${esc(u.name)} (${esc(u.role)})</h2>
+       <p style="font-size:12px;color:var(--muted-foreground);margin:4px 0 0">Answer what's relevant, then press Send. Drafts save in this browser until sent.</p></div>` +
+      Q.map(([k,label]) =>
+        `<div><label style="display:block;font-size:12px;font-weight:600;margin-bottom:5px">${esc(label)}</label>
+         <textarea data-fb="${k}" rows="2" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid var(--border);border-radius:9px;font-size:12px;background:var(--content);color:var(--foreground)"></textarea></div>`).join('') +
+      `<div><label style="display:block;font-size:12px;font-weight:600;margin-bottom:5px">Overall verdict</label>
+        <select data-fb="verdict" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:9px;font-size:12px;background:var(--content);color:var(--foreground)">
+          <option value="">— select —</option><option>Approved as proposed</option>
+          <option>Approved with changes</option><option>Needs rework</option><option>Discuss on 28 Dec</option>
+        </select></div>
+       <div style="display:flex;gap:8px;flex-wrap:wrap">
+         <button id="fb-wa" style="padding:10px 16px;border:0;border-radius:9px;background:#059669;color:#fff;font-weight:600;font-size:12px;cursor:pointer">Send via WhatsApp</button>
+         <button id="fb-mail" style="padding:10px 16px;border:0;border-radius:9px;background:#4338ca;color:#fff;font-weight:600;font-size:12px;cursor:pointer">Send via Email</button>
+         <button id="fb-copy" style="padding:10px 16px;border:1px solid var(--border);border-radius:9px;background:var(--content);color:var(--foreground);font-weight:600;font-size:12px;cursor:pointer">Copy text</button>
+       </div>`;
+    (document.getElementById('tab-branch') || document.body).appendChild(box);
+
+    // restore + autosave
+    const saved = JSON.parse(localStorage.getItem(K(uid)) || '{}');
+    box.querySelectorAll('[data-fb]').forEach(el => {
+      if (saved[el.dataset.fb]) el.value = saved[el.dataset.fb];
+      el.addEventListener('input', () => {
+        const d = {}; box.querySelectorAll('[data-fb]').forEach(x => d[x.dataset.fb] = x.value);
+        try { localStorage.setItem(K(uid), JSON.stringify(d)); } catch(e){}
+      });
+    });
+
+    function compose(){
+      const g = k => (box.querySelector(`[data-fb="${k}"]`).value || '').trim();
+      let t = `2027 ROADMAP REVIEW\nFrom: ${u.name} (${u.role})\nDate: ${new Date().toLocaleString('en-GB')}\n`;
+      t += `Verdict: ${g('verdict') || '(not set)'}\n`;
+      Q.forEach(([k,label], i) => { const v = g(k); if (v) t += `\n${i+1}. ${label}\n> ${v}\n`; });
+      return t;
+    }
+    document.getElementById('fb-wa').onclick   = () => window.open('https://wa.me/' + MY_WHATSAPP + '?text=' + encodeURIComponent(compose()), '_blank');
+    document.getElementById('fb-mail').onclick = () => window.location.href = 'mailto:' + MY_EMAIL + '?subject=' + encodeURIComponent('2027 Roadmap Review — ' + u.name) + '&body=' + encodeURIComponent(compose());
+    document.getElementById('fb-copy').onclick = () => navigator.clipboard.writeText(compose()).then(() => alert('Copied — paste it to Gee Yao.'));
+  }
+})();
+</script>
