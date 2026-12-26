@@ -4,30 +4,43 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hoo Gee Yao — 2027 Public Mutual Career Roadmap</title>
-   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <style>
     :root{
-      --background:#f7f8fa;
-      --foreground:#16191d;
+      --background:#eef2fb;
+      --foreground:#121829;
       --card:#ffffff;
-      --content:#f1f3f6;
-      --border:#dfe3e8;
-      --muted-foreground:#5d6672;
-      --placeholder:#9aa3af;
-      --primary:#1f3a5f;
+      --content:#f3f6ff;
+      --border:#d4ddf2;
+      --muted-foreground:#52607d;
+      --placeholder:#95a1bb;
+      --primary:#4338ca;
       --primary-foreground:#ffffff;
-      --secondary:#e8edf4;
-      --secondary-foreground:#1f3a5f;
-      --success:#167a4e;
-      --warning:#b06a00;
-      --error:#b3261e;
-      --link:#1a5fb4;
-      --chart-1:#2563eb;
-      --chart-2:#0d9488;
-      --chart-3:#7c3aed;
+      --secondary:#e0e7ff;
+      --secondary-foreground:#3730a3;
+      --success:#059669;
+      --warning:#ea580c;
+      --error:#e11d48;
+      --link:#2563eb;
+      --chart-1:#6366f1;
+      --chart-2:#06b6d4;
+      --chart-3:#f59e0b;
     }
-    body{ font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body{
+      font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-image: radial-gradient(circle at 15% 0%, #dbeafe 0%, transparent 45%),
+                        radial-gradient(circle at 85% 10%, #ede9fe 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+    header {
+      background-image: linear-gradient(135deg, #4338ca 0%, #6d28d9 55%, #0891b2 100%);
+      border-color: transparent !important;
+    }
+    header h1, header strong { color:#ffffff !important; }
+    header p { color:#dbeafe !important; }
+    header span { color:#ffffff !important; border-color:rgba(255,255,255,.35) !important; }
+    header .bg-\[var\(--secondary\)\] { background-color:rgba(255,255,255,.18) !important; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .tab-btn[aria-selected="true"] {
       background-color: var(--primary);
@@ -38,16 +51,13 @@
       @page { size: A4 landscape; margin: 10mm; }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       .no-print { display: none !important; }
-      body { padding: 0 !important; background: #fff !important; }
+      body { padding: 0 !important; background: #fff !important; background-image: none !important; }
       .tab-panel { display: block !important; margin-bottom: 18px; }
       #tab-roadmap, #tab-simulator, #tab-branch { break-before: page; }
       .rounded-2xl, .rounded-xl, table { break-inside: avoid; }
       .overflow-x-auto { overflow: visible !important; }
     }
   </style>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
-  <div class="max-w-6xl mx-auto p-4 sm:p-6 space-y-5 min-w-0">
-
     <!-- Header -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div class="space-y-1 min-w-0">
