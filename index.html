@@ -43,6 +43,12 @@
     header .bg-\[var\(--secondary\)\] { background-color:rgba(255,255,255,.2) !important; }
     header button { color:#ffffff !important; border-color:rgba(255,255,255,.45) !important; }
     header button:hover { background-color:rgba(255,255,255,.15) !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
     @media print {
       @page { size: A4 landscape; margin: 10mm; }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -54,13 +60,17 @@
       .overflow-x-auto { overflow: visible !important; }
     }
   </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="max-w-6xl mx-auto p-4 sm:p-6 space-y-5 min-w-0">
+
     <!-- Header -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div class="space-y-1 min-w-0">
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <span class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Public Mutual 2027 Campaign</span>
           <span class="px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">UTC Connect Snapshot: Dec 2026</span>
-          <span class="px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--success)] font-medium">Branch Manager Review Pack</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--success)] font-medium">Review Pack</span>
         </div>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Hoo Gee Yao — 2027 Career Roadmap</h1>
         <p class="text-sm text-[var(--muted-foreground)]">
@@ -68,7 +78,7 @@
         </p>
       </div>
       <div class="flex items-center gap-2 no-print shrink-0">
-        <button onclick="resetTracker()" class="px-3 py-2 text-xs font-medium rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition">
+        <button onclick="resetTracker()" class="px-3 py-2 text-xs font-medium rounded-lg border border-[var(--border)] transition">
           Reset Tracker
         </button>
         <button onclick="window.print()" class="px-3.5 py-2 text-xs font-medium rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
@@ -89,14 +99,13 @@
         3. Q2 Team Sales Simulator
       </button>
       <button role="tab" aria-selected="false" data-tab="branch" class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">
-        4. Branch Manager Review Sheet
+        4. Review, Comments &amp; Q&amp;A
       </button>
     </nav>
 
     <!-- TAB 1: OVERVIEW -->
     <section id="tab-overview" class="tab-panel space-y-5">
 
-      <!-- KPI Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-1.5">
           <p class="text-xs text-[var(--muted-foreground)] font-medium">Personal Sales Shortfall</p>
@@ -120,7 +129,6 @@
         </div>
       </div>
 
-      <!-- Current AM Promotion Progress Bars -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base font-semibold">UTC-AM Promotion Readiness (UTC Connect Snapshot)</h2>
@@ -136,7 +144,6 @@
               <div class="h-full rounded-full" style="width:100%; background-color: var(--success);"></div>
             </div>
           </div>
-
           <div class="space-y-2">
             <div class="flex justify-between text-xs font-medium tabular-nums">
               <span>Personal Sales (RM 704,764 / RM 850,000)</span>
@@ -146,7 +153,6 @@
               <div class="h-full rounded-full" style="width:82.9%; background-color: var(--chart-1);"></div>
             </div>
           </div>
-
           <div class="space-y-2">
             <div class="flex justify-between text-xs font-medium tabular-nums">
               <span>Group Sales — Downlines Only (RM 861,051 / RM 2,500,000)</span>
@@ -156,7 +162,6 @@
               <div class="h-full rounded-full" style="width:34.4%; background-color: var(--chart-2);"></div>
             </div>
           </div>
-
           <div class="space-y-2">
             <div class="flex justify-between text-xs font-medium tabular-nums">
               <span>Courses Completed (AM Classes + BEE)</span>
@@ -169,7 +174,6 @@
         </div>
       </div>
 
-      <!-- 3-Phase Visual Timeline -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
         <h2 class="text-base font-semibold">2027 Execution Plan: Personal First → Build Team → Promote Together</h2>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -191,7 +195,6 @@
               <span class="font-medium">Personal + Classes First</span>
             </div>
           </div>
-
           <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2 py-0.5 text-xs font-semibold rounded-md" style="background-color: var(--chart-2); color: #fff;">PHASE 2 · Q2</span>
@@ -210,7 +213,6 @@
               <span class="font-medium text-[var(--success)]">RM 1.50M – RM 2.00M Added</span>
             </div>
           </div>
-
           <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2 py-0.5 text-xs font-semibold rounded-md" style="background-color: var(--chart-3); color: #fff;">PHASE 3 · Q3–Q4</span>
@@ -232,7 +234,6 @@
         </div>
       </div>
 
-      <!-- Feasibility Scorecard -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base font-semibold">Milestone Priority &amp; Readiness Review</h2>
@@ -270,7 +271,6 @@
         </div>
       </div>
 
-      <!-- Cumulative Group Sales Chart (SVG) -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -284,15 +284,13 @@
           </div>
         </div>
         <div class="w-full overflow-x-auto">
-                   <svg id="trajectory-chart" viewBox="0 0 760 270" class="w-full max-w-[620px] mx-auto h-auto"></svg>
+          <svg id="trajectory-chart" viewBox="0 0 760 270" class="w-full max-w-[620px] mx-auto h-auto"></svg>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: TRACKER & COURSES -->
+    <!-- TAB 2 -->
     <section id="tab-roadmap" class="tab-panel hidden space-y-5">
-
-      <!-- Courses Checklist -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -304,13 +302,10 @@
         <div id="course-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
       </div>
 
-      <!-- Editable Quarterly Sales Tracker -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-semibold">2027 Live Sales Tracker (For Branch Manager Check-Ins)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Enter actual sales (in RM thousands, e.g., 160 = RM160,000). Auto-calculates Core NSC &amp; AM quota progress.</p>
-          </div>
+        <div>
+          <h2 class="text-base font-semibold">2027 Live Sales Tracker (For Branch Manager Check-Ins)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Enter actual sales (in RM thousands, e.g., 160 = RM160,000). Auto-calculates Core NSC &amp; AM quota progress.</p>
         </div>
         <div class="w-full overflow-x-auto">
           <table class="w-full text-xs border-collapse min-w-[700px]">
@@ -358,16 +353,14 @@
       </div>
     </section>
 
-    <!-- TAB 3: SIMULATOR -->
+    <!-- TAB 3 -->
     <section id="tab-simulator" class="tab-panel hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Controls -->
         <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-5">
           <div>
             <h2 class="text-base font-semibold">Q2 Team Sales Simulator</h2>
             <p class="text-xs text-[var(--muted-foreground)]">Test how different mixes of Track A &amp; Track B builders cover the RM 1.64M Group Sales shortfall before Q3.</p>
           </div>
-
           <div class="space-y-4 text-xs">
             <label class="block space-y-1.5">
               <div class="flex justify-between font-medium">
@@ -376,7 +369,6 @@
               </div>
               <input id="sim-a" type="range" min="0" max="8" value="2" class="w-full accent-[var(--primary)]" />
             </label>
-
             <label class="block space-y-1.5">
               <div class="flex justify-between font-medium">
                 <span>Track B Builders (RM 500k/qtr accum.)</span>
@@ -384,7 +376,6 @@
               </div>
               <input id="sim-b" type="range" min="0" max="8" value="2" class="w-full accent-[var(--primary)]" />
             </label>
-
             <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-semibold">Proposed Team Challenge (Q2 Draft)</span>
@@ -399,13 +390,11 @@
           </div>
         </div>
 
-        <!-- Live Results -->
         <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-base font-semibold">Q2 Group Sales Coverage (Apr – Jun 2027)</h2>
             <span id="sim-am-badge" class="px-3 py-1 rounded-full text-xs font-semibold">AM Target Met in Q2!</span>
           </div>
-
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs tabular-nums">
             <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1">
               <span class="text-[var(--muted-foreground)] block">Active Builders</span>
@@ -424,8 +413,6 @@
               <span id="out-sales" class="text-lg font-bold text-[var(--success)]">RM 2.00M</span>
             </div>
           </div>
-
-          <!-- Group Shortfall Progress -->
           <div class="space-y-2">
             <div class="flex justify-between text-xs font-medium tabular-nums">
               <span>Group Sales Shortfall Covered (Target: RM 1,638,949)</span>
@@ -435,13 +422,10 @@
               <div id="out-cover-bar" class="h-full rounded-full transition-all" style="width:100%; background-color: var(--success);"></div>
             </div>
           </div>
-
-          <!-- Visual Sales Contribution Bar Chart -->
           <div class="space-y-2">
             <p class="text-xs font-medium text-[var(--muted-foreground)]">Q2 Group Sales vs. AM Shortfall (RM Millions)</p>
-            <svg id="coverage-chart" viewBox="0 0 560 175" class="w-full h-auto"></svg>
+            <svg id="coverage-chart" viewBox="0 0 560 175" class="w-full max-w-[520px] h-auto"></svg>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1">
               <div class="flex items-center justify-between font-semibold">
@@ -461,7 +445,6 @@
         </div>
       </div>
 
-      <!-- New Recruit Campaign Reference -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base font-semibold">2027 New UTC Milestone Alignment (Proposal Draft)</h2>
@@ -507,12 +490,12 @@
       </div>
     </section>
 
-    <!-- TAB 4: BRANCH MANAGER REVIEW SHEET -->
+    <!-- TAB 4 -->
     <section id="tab-branch" class="tab-panel hidden space-y-5">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
           <div>
-            <h2 class="text-lg font-bold">Branch Manager &amp; Upline Review Sheet</h2>
+            <h2 class="text-lg font-bold">Branch Manager &amp; Upline Review</h2>
             <p class="text-xs text-[var(--muted-foreground)]">Alignment agenda for <strong>Monday, 28 December 2026</strong> — confirm requirements &amp; agree on tracking checkpoints</p>
           </div>
           <span class="px-2.5 py-1 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)]">UTC-AS → UTC-AM</span>
@@ -520,7 +503,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2.5">
-            <h3 class="text-sm font-bold">5 Items to Confirm With Branch Manager</h3>
+            <h3 class="text-sm font-bold">5 Items to Confirm</h3>
             <ol class="list-decimal pl-4 space-y-2 text-[var(--muted-foreground)]">
               <li><strong class="text-[var(--foreground)]">Downline EPF Weighting:</strong> Does a downline's EPF sale count at <strong>100% or 50%</strong> toward my RM 1,638,949 Group Sales Promotion Quota?</li>
               <li><strong class="text-[var(--foreground)]">Training Schedule (AM Classes &amp; BEE):</strong> Confirm any remaining classes below <code>ETL2</code> in UTC Connect, plus the earliest Q1 <strong>BEE</strong> session date (and whether prior attendance qualifies for exemption).</li>
@@ -545,16 +528,10 @@
           </div>
         </div>
 
-        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] text-xs space-y-2">
-          <h3 class="text-sm font-bold">Branch Manager / Upline Feedback Notes</h3>
-          <textarea id="manager-notes" rows="4" placeholder="Record feedback, agreed monthly checkpoints, course dates, and EPF/equalisation confirmation here (auto-saves in browser)..." class="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none"></textarea>
-        </div>
-
-        <!-- Sign-off line for print -->
         <div class="grid grid-cols-3 gap-6 pt-6 text-xs text-[var(--muted-foreground)]">
           <div class="border-t border-[var(--border)] pt-2">Hoo Gee Yao (UTC-AS) · Date</div>
-          <div class="border-t border-[var(--border)] pt-2">Upline AM / GAM · Date</div>
-          <div class="border-t border-[var(--border)] pt-2">Branch Manager · Date</div>
+          <div class="border-t border-[var(--border)] pt-2">Hoo Saw Kar (UTC-GAM) · Date</div>
+          <div class="border-t border-[var(--border)] pt-2">Kwong Sheng Yang (Branch Manager) · Date</div>
         </div>
       </div>
     </section>
@@ -562,30 +539,27 @@
   </div>
 
   <script>
-    const STORE_KEY = 'hgy_2027_bm_roadmap_v2';
+    const STORE_KEY = 'hgy_2027_bm_roadmap_v3';
     const DEFAULT_STATE = {
-      courses: {
-        bee: false, nbs: false, m1: false, m2: false, m3: false, fab: false, etl2: false
-      },
+      courses: { bee:false, nbs:false, m1:false, m2:false, m3:false, fab:false, etl2:false },
       periods: [
-        { id: 'p1', label: 'P1 (29 Dec – 25 Jan)', pTarget: '160k C + 160k E + 15k P', tTarget: 'Light check-in', cash: 0, epf: 0, prs: 0, team: 0 },
-        { id: 'p2', label: 'P2 (26 Jan – 26 Feb)', pTarget: '160k C + 160k E + 15k P', tTarget: 'Light check-in', cash: 0, epf: 0, prs: 0, team: 0 },
-        { id: 'p3', label: 'P3 (27 Feb – 26 Mar)', pTarget: '160k C + 160k E + 15k P', tTarget: 'Light check-in', cash: 0, epf: 0, prs: 0, team: 0 },
-        { id: 'q2', label: 'Q2 (Apr – Jun · Launch!)', pTarget: '450k C + 450k E + 35k P', tTarget: '1.50M – 2.00M (3–4×B)', cash: 0, epf: 0, prs: 0, team: 0 },
-        { id: 'q3', label: 'Q3 (Jul – Sep · AM)', pTarget: '435k C + 435k E + 30k P', tTarget: '540k+ (coach → AS)', cash: 0, epf: 0, prs: 0, team: 0 },
-        { id: 'q4', label: 'Q4 (Oct – 27 Dec)', pTarget: '435k C + 435k E + 30k P', tTarget: '750k+ (3–4 AS)', cash: 0, epf: 0, prs: 0, team: 0 }
-      ],
-      notes: ''
+        { id:'p1', label:'P1 (29 Dec – 25 Jan)', pTarget:'160k C + 160k E + 15k P', tTarget:'Light check-in', cash:0, epf:0, prs:0, team:0 },
+        { id:'p2', label:'P2 (26 Jan – 26 Feb)', pTarget:'160k C + 160k E + 15k P', tTarget:'Light check-in', cash:0, epf:0, prs:0, team:0 },
+        { id:'p3', label:'P3 (27 Feb – 26 Mar)', pTarget:'160k C + 160k E + 15k P', tTarget:'Light check-in', cash:0, epf:0, prs:0, team:0 },
+        { id:'q2', label:'Q2 (Apr – Jun · Launch!)', pTarget:'450k C + 450k E + 35k P', tTarget:'1.50M – 2.00M (3–4×B)', cash:0, epf:0, prs:0, team:0 },
+        { id:'q3', label:'Q3 (Jul – Sep · AM)', pTarget:'435k C + 435k E + 30k P', tTarget:'540k+ (coach → AS)', cash:0, epf:0, prs:0, team:0 },
+        { id:'q4', label:'Q4 (Oct – 27 Dec)', pTarget:'435k C + 435k E + 30k P', tTarget:'750k+ (3–4 AS)', cash:0, epf:0, prs:0, team:0 }
+      ]
     };
 
     const COURSES_META = [
-      { id: 'bee', name: 'BEE (Build Excellent Empire)', tag: 'AM/AS Incentive' },
-      { id: 'nbs', name: 'Need Based Selling (NBS)', tag: 'AM Promo' },
-      { id: 'm1', name: 'UTIPPS – Investment Blueprint 1 (M1)', tag: 'AM Promo' },
-      { id: 'm2', name: 'UTIPPS/I-UTIPPS – TVM & Economics (M2)', tag: 'AM Promo' },
-      { id: 'm3', name: 'UTIPPS – Investment (M3)', tag: 'AM Promo' },
-      { id: 'fab', name: 'Fundamental of Agency Building (FAB)', tag: 'AM Promo' },
-      { id: 'etl2', name: 'ETL2: InvestorEngage & Fund Returns', tag: 'AM Promo' }
+      { id:'bee',  name:'BEE (Build Excellent Empire)', tag:'AM/AS Incentive' },
+      { id:'nbs',  name:'Need Based Selling (NBS)', tag:'AM Promo' },
+      { id:'m1',   name:'UTIPPS – Investment Blueprint 1 (M1)', tag:'AM Promo' },
+      { id:'m2',   name:'UTIPPS/I-UTIPPS – TVM & Economics (M2)', tag:'AM Promo' },
+      { id:'m3',   name:'UTIPPS – Investment (M3)', tag:'AM Promo' },
+      { id:'fab',  name:'Fundamental of Agency Building (FAB)', tag:'AM Promo' },
+      { id:'etl2', name:'ETL2: InvestorEngage & Fund Returns', tag:'AM Promo' }
     ];
 
     let state = loadState();
@@ -598,27 +572,18 @@
           courses: { ...DEFAULT_STATE.courses, ...(parsed.courses || {}) },
           periods: DEFAULT_STATE.periods.map(dp => {
             const found = (parsed.periods || []).find(p => p.id === dp.id);
-            return found ? { ...dp, cash: +found.cash || 0, epf: +found.epf || 0, prs: +found.prs || 0, team: +found.team || 0 } : dp;
-          }),
-          notes: parsed.notes || ''
+            return found ? { ...dp, cash:+found.cash||0, epf:+found.epf||0, prs:+found.prs||0, team:+found.team||0 } : dp;
+          })
         };
-      } catch {
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
-      }
+      } catch { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
     }
-    function saveState() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
-    }
-    function resetTracker() {
-      if (!confirm('Reset all entered tracker numbers, checkboxes, and notes?')) return;
+    function saveState(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
+    function resetTracker(){
+      if (!confirm('Reset all entered tracker numbers and checkboxes?')) return;
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      saveState();
-      renderCourses();
-      renderTracker();
-      document.getElementById('manager-notes').value = '';
+      saveState(); renderCourses(); renderTracker();
     }
 
-    // Tabs
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.tab;
@@ -629,7 +594,6 @@
       });
     });
 
-    // Courses
     function renderCourses() {
       const container = document.getElementById('course-list');
       container.innerHTML = '';
@@ -640,28 +604,26 @@
         const label = document.createElement('label');
         label.className = 'flex items-start gap-2.5 p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)] transition';
         label.innerHTML = `
-          <input type="checkbox" data-cid="${c.id}" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-[var(--primary)] shrink-0" />
+          <input type="checkbox" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-[var(--primary)] shrink-0" />
           <div class="min-w-0">
             <div class="font-medium ${checked ? 'line-through text-[var(--muted-foreground)]' : ''}">${c.name}</div>
             <span class="inline-block mt-1 px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${c.tag}</span>
           </div>`;
-        label.querySelector('input').addEventListener('change', (e) => {
-          state.courses[c.id] = e.target.checked;
-          saveState();
-          renderCourses();
+        label.querySelector('input').addEventListener('change', e => {
+          state.courses[c.id] = e.target.checked; saveState(); renderCourses();
         });
         container.appendChild(label);
       });
       const pct = Math.round((done / COURSES_META.length) * 100);
       document.getElementById('course-badge').textContent = `${done} / ${COURSES_META.length} Completed`;
-      document.getElementById('overview-course-pct').textContent = `${pct}%`;
-      document.getElementById('overview-course-pct').style.color = pct === 100 ? 'var(--success)' : pct > 0 ? 'var(--warning)' : 'var(--error)';
+      const pe = document.getElementById('overview-course-pct');
+      pe.textContent = `${pct}%`;
+      pe.style.color = pct === 100 ? 'var(--success)' : pct > 0 ? 'var(--warning)' : 'var(--error)';
       const bar = document.getElementById('overview-course-bar');
       bar.style.width = `${pct}%`;
       bar.style.backgroundColor = pct === 100 ? 'var(--success)' : pct > 0 ? 'var(--warning)' : 'var(--error)';
     }
 
-    // Tracker
     function renderTracker() {
       const tbody = document.getElementById('tracker-rows');
       tbody.innerHTML = '';
@@ -678,10 +640,8 @@
           <td id="row-nsc-${idx}" class="py-2.5 px-2 text-right font-semibold">0</td>`;
         tr.querySelectorAll('input').forEach(inp => {
           inp.addEventListener('input', () => {
-            const i = +inp.dataset.idx;
-            state.periods[i][inp.dataset.field] = Math.max(0, parseFloat(inp.value) || 0);
-            saveState();
-            updateTrackerTotals();
+            state.periods[+inp.dataset.idx][inp.dataset.field] = Math.max(0, parseFloat(inp.value) || 0);
+            saveState(); updateTrackerTotals();
           });
         });
         tbody.appendChild(tr);
@@ -690,7 +650,7 @@
     }
 
     function updateTrackerTotals() {
-      let sc = 0, se = 0, sp = 0, st = 0, snsc = 0;
+      let sc=0, se=0, sp=0, st=0, snsc=0;
       state.periods.forEach((p, idx) => {
         const nsc = Math.round((p.cash * 1.0 + p.epf * 0.5 + p.prs * 0.5) * 1000);
         sc += p.cash; se += p.epf; sp += p.prs; st += p.team; snsc += nsc;
@@ -698,19 +658,19 @@
         if (el) el.textContent = nsc.toLocaleString();
       });
       document.getElementById('sum-cash').textContent = `${sc.toLocaleString()}k`;
-      document.getElementById('sum-epf').textContent = `${se.toLocaleString()}k`;
-      document.getElementById('sum-prs').textContent = `${sp.toLocaleString()}k`;
+      document.getElementById('sum-epf').textContent  = `${se.toLocaleString()}k`;
+      document.getElementById('sum-prs').textContent  = `${sp.toLocaleString()}k`;
       document.getElementById('sum-team').textContent = `${st.toLocaleString()}k`;
-      document.getElementById('sum-nsc').textContent = snsc.toLocaleString();
+      document.getElementById('sum-nsc').textContent  = snsc.toLocaleString();
 
       const newPersonal = 704.764 + sc + se * 0.5;
       const newGroup = 861.051 + st;
-      document.getElementById('live-personal-status').textContent =
-        newPersonal >= 850 ? `CLEARED (${newPersonal.toFixed(0)}k / 850k)` : `RM ${newPersonal.toFixed(1)}k / 850k`;
-      document.getElementById('live-personal-status').style.color = newPersonal >= 850 ? 'var(--success)' : 'var(--foreground)';
-      document.getElementById('live-group-status').textContent =
-        newGroup >= 2500 ? `CLEARED (${newGroup.toFixed(0)}k / 2,500k)` : `RM ${newGroup.toFixed(1)}k / 2,500k`;
-      document.getElementById('live-group-status').style.color = newGroup >= 2500 ? 'var(--success)' : 'var(--foreground)';
+      const pEl = document.getElementById('live-personal-status');
+      pEl.textContent = newPersonal >= 850 ? `CLEARED (${newPersonal.toFixed(0)}k / 850k)` : `RM ${newPersonal.toFixed(1)}k / 850k`;
+      pEl.style.color = newPersonal >= 850 ? 'var(--success)' : 'var(--foreground)';
+      const gEl = document.getElementById('live-group-status');
+      gEl.textContent = newGroup >= 2500 ? `CLEARED (${newGroup.toFixed(0)}k / 2,500k)` : `RM ${newGroup.toFixed(1)}k / 2,500k`;
+      gEl.style.color = newGroup >= 2500 ? 'var(--success)' : 'var(--foreground)';
 
       let trip = 'In Progress';
       if (snsc >= 5025000) trip = 'Santorini + RM3k';
@@ -719,11 +679,11 @@
       else if (snsc >= 2700000) trip = 'Perth + RM2k';
       else if (snsc >= 2000000) trip = 'Perth Trip';
       else if (snsc >= 1000000) trip = 'Yogyakarta Trip';
-      document.getElementById('live-nsc-status').textContent = trip;
-      document.getElementById('live-nsc-status').style.color = snsc >= 1000000 ? 'var(--success)' : 'var(--foreground)';
+      const tEl = document.getElementById('live-nsc-status');
+      tEl.textContent = trip;
+      tEl.style.color = snsc >= 1000000 ? 'var(--success)' : 'var(--foreground)';
     }
 
-    // Trajectory SVG Chart
     function drawTrajectoryChart() {
       const svg = document.getElementById('trajectory-chart');
       const months = ['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -745,8 +705,8 @@
       ).join('');
       const pathOf = arr => arr.map((v, i) => `${i === 0 ? 'M' : 'L'} ${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
       const quotaY = y(2500);
-      const dotsR = rocket.map((v, i) => (i === 3 || i === 6 || i === 12) ? `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--chart-1)" />` : '').join('');
-      const dotsS = steady.map((v, i) => (i === 3 || i === 10 || i === 12) ? `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--chart-2)" />` : '').join('');
+      const dotsR = rocket.map((v, i) => (i===3||i===6||i===12) ? `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--chart-1)" />` : '').join('');
+      const dotsS = steady.map((v, i) => (i===3||i===10||i===12) ? `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--chart-2)" />` : '').join('');
 
       svg.innerHTML = `
         ${grid}
@@ -757,11 +717,9 @@
         ${dotsR}${dotsS}
         ${xLabels}
         <text x="${x(6)}" y="${y(2861) - 10}" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="600">Jul AM</text>
-        <text x="${x(10)}" y="${y(2521) + 18}" text-anchor="middle" fill="var(--chart-2)" font-size="12" font-weight="600">Oct AM</text>
-      `;
+        <text x="${x(10)}" y="${y(2521) + 18}" text-anchor="middle" fill="var(--chart-2)" font-size="12" font-weight="600">Oct AM</text>`;
     }
 
-    // Simulator (Sales Coverage Only)
     const simA = document.getElementById('sim-a');
     const simB = document.getElementById('sim-b');
     [simA, simB].forEach(el => el.addEventListener('input', updateSimulator));
@@ -769,8 +727,7 @@
     function updateSimulator() {
       const a = +simA.value, b = +simB.value;
       const totalAgents = a + b;
-      const salesA = a * 450000;
-      const salesB = b * 500000;
+      const salesA = a * 450000, salesB = b * 500000;
       const totalSales = salesA + salesB;
       const shortfall = 1638948.79;
 
@@ -790,34 +747,25 @@
       const badge = document.getElementById('sim-am-badge');
       if (totalSales >= shortfall) {
         badge.textContent = 'AM Quota Covered in Q2!';
-        badge.style.backgroundColor = 'var(--success)';
-        badge.style.color = '#fff';
+        badge.style.backgroundColor = 'var(--success)'; badge.style.color = '#fff';
       } else {
-        const rem = Math.round((shortfall - totalSales) / 1000);
-        badge.textContent = `RM ${rem.toLocaleString()}k left for Q3`;
-        badge.style.backgroundColor = 'var(--secondary)';
-        badge.style.color = 'var(--secondary-foreground)';
+        badge.textContent = `RM ${Math.round((shortfall - totalSales)/1000).toLocaleString()}k left for Q3`;
+        badge.style.backgroundColor = 'var(--secondary)'; badge.style.color = 'var(--secondary-foreground)';
       }
 
       const r2bEl = document.getElementById('out-r2b-tag');
-      if (totalAgents >= 6) {
-        r2bEl.textContent = `${totalAgents} / 6 R2B Met`;
-        r2bEl.style.color = 'var(--success)';
-      } else {
-        r2bEl.textContent = `${totalAgents} / 6 R2B`;
-        r2bEl.style.color = 'var(--warning)';
-      }
+      r2bEl.textContent = totalAgents >= 6 ? `${totalAgents} / 6 R2B Met` : `${totalAgents} / 6 R2B`;
+      r2bEl.style.color = totalAgents >= 6 ? 'var(--success)' : 'var(--warning)';
 
-      // Draw Sales Coverage SVG
       const svg = document.getElementById('coverage-chart');
       const items = [
-        { label: 'Track A (450k×' + a + ')', val: salesA, color: 'var(--chart-2)' },
-        { label: 'Track B (500k×' + b + ')', val: salesB, color: 'var(--chart-1)' },
-        { label: 'Total Q2 Team', val: totalSales, color: totalSales >= shortfall ? 'var(--success)' : 'var(--chart-3)' },
-        { label: 'AM Shortfall', val: shortfall, color: 'var(--error)' }
+        { label:'Track A (450k×' + a + ')', val:salesA, color:'var(--chart-2)' },
+        { label:'Track B (500k×' + b + ')', val:salesB, color:'var(--chart-1)' },
+        { label:'Total Q2 Team', val:totalSales, color: totalSales >= shortfall ? 'var(--success)' : 'var(--chart-3)' },
+        { label:'AM Shortfall', val:shortfall, color:'var(--error)' }
       ];
       const maxVal = Math.max(2000000, ...items.map(d => d.val));
-      const W = 560, H = 175, padL = 16, padR = 16, padT = 28, padB = 30;
+      const W = 560, H = 175, padL = 16, padR = 16, padB = 30, padT = 28;
       const bw = 102, gap = (W - padL - padR - bw * 4) / 3;
       const plotH = H - padT - padB;
       svg.innerHTML = `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--border)" stroke-width="1" />` +
@@ -832,132 +780,243 @@
         }).join('');
     }
 
-    // Notes
-    const notesEl = document.getElementById('manager-notes');
-    notesEl.value = state.notes || '';
-    notesEl.addEventListener('input', () => {
-      state.notes = notesEl.value;
-      saveState();
-    });
-
-    // Init
     renderCourses();
     renderTracker();
     drawTrajectoryChart();
     updateSimulator();
-    window.addEventListener('themechange', () => { drawTrajectoryChart(); updateSimulator(); });
+  </script>
+
+  <script>
+  (function(){
+    /* ===== SETTINGS — edit these three lines only ===== */
+    const API          = "";                        // paste your Apps Script /exec URL here
+    const MY_WHATSAPP  = "60166131318";
+    const MY_EMAIL     = "hoogeeyao02@gmail.com";
+    /* ================================================= */
+
+    const USERS = {
+      "SY": { pin:"1990", name:"Kwong Sheng Yang", role:"Branch Manager" },
+      "SK": { pin:"1959", name:"Hoo Saw Kar",      role:"UTC-GAM" },
+      "GY": { pin:"2002", name:"Hoo Gee Yao",      role:"UTC-AS (Owner)" }
+    };
+
+    const Q = [
+      ["q1","Downline EPF weighting — 100% or 50% toward the RM 1,638,949 Group Quota?"],
+      ["q2","Courses & BEE — remaining classes below ETL2, earliest Q1 BEE date, exemption possible?"],
+      ["q3","Q2 Team Challenge (Track A 150k/mo · Track B 500k/qtr) — workable? FIMM/PM compliant?"],
+      ["q4","Rise & Race 3.1M Core NSC + 5 QNIs by 26 Mar — workable? What would you adjust?"],
+      ["q5","28 Dec opening NAV, 20% redemption cap, Q1 cut-offs — anything to correct?"],
+      ["q6","Other guidance, priorities or checkpoints you want set"]
+    ];
+
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const fmt = d => { try { return new Date(d).toLocaleString('en-GB'); } catch(e){ return String(d); } };
+
+    function send(payload){
+      if (!API) return;
+      fetch(API, { method:'POST', mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify(payload) }).catch(()=>{});
+    }
+
+    /* ---------- sign-in ---------- */
+    const gate = document.createElement('div');
+    gate.style.cssText = 'position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#c8102e 0%,#a60d26 60%,#7a2230 100%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:inherit';
+    gate.innerHTML = `
+      <div style="background:#fff;border-radius:18px;padding:28px;max-width:360px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.35)">
+        <h2 style="margin:0 0 4px;font-size:18px;font-weight:700;color:#1a1416">2027 Career Roadmap</h2>
+        <p style="margin:0 0 18px;font-size:12px;color:#6b5558">Hoo Gee Yao · UTC-AS · Review Pack</p>
+        <label style="font-size:12px;font-weight:600;color:#1a1416">User ID</label>
+        <input id="g-id" autocomplete="off" placeholder="Enter your User ID" style="width:100%;box-sizing:border-box;margin:5px 0 12px;padding:10px;border:1px solid #f0d4d6;border-radius:9px;font-size:14px;text-transform:uppercase" />
+        <label style="font-size:12px;font-weight:600;color:#1a1416">Password</label>
+        <input id="g-pin" type="password" placeholder="••••" style="width:100%;box-sizing:border-box;margin:5px 0 14px;padding:10px;border:1px solid #f0d4d6;border-radius:9px;font-size:14px" />
+        <button id="g-go" style="width:100%;padding:11px;border:0;border-radius:9px;background:#c8102e;color:#fff;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit">Enter</button>
+        <p id="g-err" style="display:none;margin:10px 0 0;font-size:12px;color:#9c0c24">Wrong User ID or password.</p>
+      </div>`;
+    document.body.appendChild(gate);
+    document.body.style.overflow = 'hidden';
+
+    function tryLogin(){
+      const id  = (document.getElementById('g-id').value || '').trim().toUpperCase();
+      const pin = (document.getElementById('g-pin').value || '').trim();
+      if (USERS[id] && USERS[id].pin === pin) {
+        gate.remove(); document.body.style.overflow = ''; start(id);
+      } else {
+        document.getElementById('g-err').style.display = 'block';
+      }
+    }
+    document.getElementById('g-go').onclick = tryLogin;
+    gate.addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
+    document.getElementById('g-id').focus();
+
+    /* ---------- after login ---------- */
+    function start(uid){
+      const u = USERS[uid];
+      send({ action:'event', uid, name:u.name, role:u.role, event:'logged in' });
+
+      const tag = document.createElement('div');
+      tag.className = 'no-print';
+      tag.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:900;display:flex;align-items:center;gap:8px;background:#1a1416;color:#fff;padding:7px 9px 7px 15px;border-radius:999px;font-size:11px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.3)';
+      const who = document.createElement('span');
+      who.textContent = u.name + ' · ' + u.role;
+      const out = document.createElement('button');
+      out.textContent = 'Log out';
+      out.style.cssText = 'border:0;border-radius:999px;background:#c8102e;color:#fff;font-weight:600;font-size:11px;padding:5px 11px;cursor:pointer;font-family:inherit';
+      out.onclick = () => {
+        send({ action:'event', uid, name:u.name, role:u.role, event:'logged out' });
+        setTimeout(() => location.reload(), 500);
+      };
+      tag.appendChild(who); tag.appendChild(out);
+      document.body.appendChild(tag);
+
+      const host = document.getElementById('tab-branch') || document.body;
+      buildDiscussion(host, uid, u);
+      if (uid !== 'GY') buildForm(host, uid, u);
+      if (uid === 'GY') buildAccessLog(host);
+    }
+
+    /* ---------- discussion & Q&A ---------- */
+    function buildDiscussion(host, uid, u){
+      const wrap = document.createElement('div');
+      wrap.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4';
+      wrap.innerHTML = `
+        <div>
+          <h2 style="font-size:16px;font-weight:700;margin:0">Discussion &amp; Q&amp;A</h2>
+          <p style="font-size:12px;color:var(--muted-foreground);margin:4px 0 0">
+            Shared between Branch Manager, Upline and Gee Yao — everyone sees every reply.
+            ${API ? '' : '<strong style="color:var(--warning)">Offline mode: comments stay on this device only.</strong>'}
+          </p>
+        </div>
+        <div id="dz" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px"></div>
+        <select id="dtopic" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:9px;font-size:12px;background:var(--content);color:var(--foreground)">
+          <option>General</option><option>EPF weighting</option><option>Courses &amp; BEE</option>
+          <option>Q2 Team Challenge</option><option>Rise &amp; Race 3.1M</option><option>NAV &amp; cut-offs</option>
+        </select>
+        <textarea id="dtext" rows="3" placeholder="Write a comment or question..." style="width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--border);border-radius:9px;font-size:12px;background:var(--content);color:var(--foreground)"></textarea>
+        <button id="dsend" style="padding:10px 18px;border:0;border-radius:9px;background:#c8102e;color:#fff;font-weight:600;font-size:12px;cursor:pointer;font-family:inherit">Post comment</button>`;
+      host.appendChild(wrap);
+
+      const LOCAL = 'hgy_local_comments';
+      function localRows(){ try { return JSON.parse(localStorage.getItem(LOCAL) || '[]'); } catch(e){ return []; } }
+
+      function render(rows){
+        const z = document.getElementById('dz');
+        if (!rows.length) { z.innerHTML = '<p style="font-size:12px;color:var(--muted-foreground)">No comments yet.</p>'; return; }
+        z.innerHTML = rows.map(r => {
+          const mine = r[1] === uid;
+          return `<div style="border:1px solid var(--border);border-radius:12px;padding:11px;background:${mine ? '#fdf0f0' : 'var(--content)'}">
+            <div style="font-size:11px;font-weight:700;color:#c8102e">${esc(r[2])} · ${esc(r[3])}
+              <span style="color:var(--muted-foreground);font-weight:500"> · ${esc(fmt(r[0]))} · ${esc(r[4])}</span></div>
+            <div style="font-size:12px;margin-top:5px;white-space:pre-wrap">${esc(r[5])}</div></div>`;
+        }).join('');
+        z.scrollTop = z.scrollHeight;
+      }
+
+      function load(){
+        if (!API) { render(localRows()); return; }
+        fetch(API + '?want=comments').then(r => r.json()).then(render).catch(() => render(localRows()));
+      }
+
+      document.getElementById('dsend').onclick = () => {
+        const t = document.getElementById('dtext');
+        const txt = t.value.trim();
+        if (!txt) return;
+        const topic = document.getElementById('dtopic').value;
+        const row = [new Date().toISOString(), uid, u.name, u.role, topic, txt];
+        const all = localRows(); all.push(row);
+        try { localStorage.setItem(LOCAL, JSON.stringify(all)); } catch(e){}
+        send({ action:'comment', uid, name:u.name, role:u.role, topic, text:txt });
+        t.value = '';
+        render(all);
+        if (API) setTimeout(load, 1500);
+      };
+
+      load();
+      if (API) setInterval(load, 20000);
+    }
+
+    /* ---------- structured feedback form ---------- */
+    function buildForm(host, uid, u){
+      const KEY = 'hgy_fb_' + uid;
+      const box = document.createElement('div');
+      box.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4';
+      box.innerHTML =
+        `<div><h2 style="font-size:16px;font-weight:700;margin:0">Structured Feedback — ${esc(u.name)}</h2>
+         <p style="font-size:12px;color:var(--muted-foreground);margin:4px 0 0">Answer what's relevant, then send. Drafts save in this browser.</p></div>` +
+        Q.map(([k, label]) =>
+          `<div><label style="display:block;font-size:12px;font-weight:600;margin-bottom:5px">${esc(label)}</label>
+           <textarea data-fb="${k}" rows="2" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid var(--border);border-radius:9px;font-size:12px;background:var(--content);color:var(--foreground)"></textarea></div>`).join('') +
+        `<div><label style="display:block;font-size:12px;font-weight:600;margin-bottom:5px">Overall verdict</label>
+          <select data-fb="verdict" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:9px;font-size:12px;background:var(--content);color:var(--foreground)">
+            <option value="">— select —</option><option>Approved as proposed</option>
+            <option>Approved with changes</option><option>Needs rework</option><option>Discuss on 28 Dec</option>
+          </select></div>
+         <div style="display:flex;gap:8px;flex-wrap:wrap">
+           <button id="fb-wa" style="padding:10px 16px;border:0;border-radius:9px;background:#0f7a4a;color:#fff;font-weight:600;font-size:12px;cursor:pointer;font-family:inherit">Send via WhatsApp</button>
+           <button id="fb-mail" style="padding:10px 16px;border:0;border-radius:9px;background:#c8102e;color:#fff;font-weight:600;font-size:12px;cursor:pointer;font-family:inherit">Send via Email</button>
+           <button id="fb-copy" style="padding:10px 16px;border:1px solid var(--border);border-radius:9px;background:var(--content);color:var(--foreground);font-weight:600;font-size:12px;cursor:pointer;font-family:inherit">Copy text</button>
+         </div>`;
+      host.appendChild(box);
+
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+      box.querySelectorAll('[data-fb]').forEach(el => {
+        if (saved[el.dataset.fb]) el.value = saved[el.dataset.fb];
+        el.addEventListener('input', () => {
+          const d = {}; box.querySelectorAll('[data-fb]').forEach(x => d[x.dataset.fb] = x.value);
+          try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){}
+        });
+      });
+
+      function compose(){
+        const g = k => (box.querySelector('[data-fb="' + k + '"]').value || '').trim();
+        let t = `2027 ROADMAP REVIEW\nFrom: ${u.name} (${u.role})\nDate: ${new Date().toLocaleString('en-GB')}\nVerdict: ${g('verdict') || '(not set)'}\n`;
+        Q.forEach(([k, label], i) => { const v = g(k); if (v) t += `\n${i+1}. ${label}\n> ${v}\n`; });
+        return t;
+      }
+
+      document.getElementById('fb-wa').onclick = () => {
+        send({ action:'event', uid, name:u.name, role:u.role, event:'sent feedback (WhatsApp)' });
+        window.open('https://wa.me/' + MY_WHATSAPP + '?text=' + encodeURIComponent(compose()), '_blank');
+      };
+      document.getElementById('fb-mail').onclick = () => {
+        send({ action:'event', uid, name:u.name, role:u.role, event:'sent feedback (email)' });
+        window.location.href = 'mailto:' + MY_EMAIL + '?subject=' + encodeURIComponent('2027 Roadmap Review — ' + u.name) + '&body=' + encodeURIComponent(compose());
+      };
+      document.getElementById('fb-copy').onclick = () => {
+        navigator.clipboard.writeText(compose()).then(() => alert('Copied — paste it to Gee Yao.'));
+      };
+    }
+
+    /* ---------- access log (owner only) ---------- */
+    function buildAccessLog(host){
+      const wrap = document.createElement('div');
+      wrap.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3';
+      wrap.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 style="font-size:16px;font-weight:700;margin:0">Access Log (Owner Only)</h2>
+          <button id="log-refresh" style="padding:7px 14px;border:1px solid var(--border);border-radius:9px;background:var(--content);color:var(--foreground);font-weight:600;font-size:11px;cursor:pointer;font-family:inherit">Refresh</button>
+        </div>
+        <div id="log-body" style="font-size:12px;color:var(--muted-foreground)">Loading…</div>`;
+      host.appendChild(wrap);
+
+      function load(){
+        const b = document.getElementById('log-body');
+        if (!API) { b.innerHTML = 'Not connected. Add your Apps Script URL to the <code>API</code> setting to record who signs in and when.'; return; }
+        b.textContent = 'Loading…';
+        fetch(API + '?want=log').then(r => r.json()).then(rows => {
+          if (!rows.length) { b.textContent = 'No activity recorded yet.'; return; }
+          b.innerHTML = '<div style="max-height:300px;overflow-y:auto"><table style="width:100%;font-size:12px;border-collapse:collapse">' +
+            '<tr style="text-align:left;color:var(--muted-foreground)"><th style="padding:6px 4px">When</th><th style="padding:6px 4px">Who</th><th style="padding:6px 4px">Role</th><th style="padding:6px 4px">Action</th></tr>' +
+            rows.slice().reverse().map(r =>
+              `<tr style="border-top:1px solid var(--border)"><td style="padding:6px 4px">${esc(fmt(r[0]))}</td><td style="padding:6px 4px;font-weight:600;color:var(--foreground)">${esc(r[2])}</td><td style="padding:6px 4px">${esc(r[3])}</td><td style="padding:6px 4px">${esc(r[4])}</td></tr>`
+            ).join('') + '</table></div>';
+        }).catch(() => { b.textContent = 'Could not reach the log.'; });
+      }
+      document.getElementById('log-refresh').onclick = load;
+      load();
+    }
+  })();
   </script>
 </body>
 </html>
-<script>
-(function(){
-  const MY_WHATSAPP = "60166131318"; // ← replace with your number, no + and no spaces
-  const MY_EMAIL    = "hoogeeyao02@gmail.com"; // ← replace with your email
-
-  const USERS = {
-    "SY": { pin:"1990", name:"Kwong Sheng Yang", role:"Branch Manager" },
-    "SK": { pin:"1959", name:"Hoo Saw Kar",      role:"UTC-GAM" },
-    "GY": { pin:"2002", name:"Hoo Gee Yao",      role:"UTC-AS (Owner)" }
-  };
-
-  const Q = [
-    ["q1","Downline EPF weighting — 100% or 50% toward the RM 1,638,949 Group Quota?"],
-    ["q2","Courses & BEE — remaining classes below ETL2, earliest Q1 BEE date, exemption possible?"],
-    ["q3","Q2 Team Challenge (Track A 150k/mo · Track B 500k/qtr) — workable? FIMM/PM compliant?"],
-    ["q4","Rise & Race 3.1M Core NSC + 5 QNIs by 26 Mar — workable? What would you adjust?"],
-    ["q5","28 Dec opening NAV, 20% redemption cap, Q1 cut-offs — anything to correct?"],
-    ["q6","Other guidance, priorities or checkpoints you want set"]
-  ];
-
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const K = u => 'hgy_fb_' + u;
-
-  // ---------- sign-in overlay ----------
-  const gate = document.createElement('div');
-    gate.style.cssText = 'position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#c8102e,#a60d26 60%,#7a2230);display:flex;align-items:center;justify-content:center;padding:20px;font-family:inherit';
-  gate.innerHTML = `
-    <div style="background:#fff;border-radius:18px;padding:28px;max-width:360px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)">
-      <h2 style="margin:0 0 4px;font-size:18px;font-weight:700;color:#121829">2027 Career Roadmap</h2>
-      <p style="margin:0 0 18px;font-size:12px;color:#52607d">Hoo Gee Yao · UTC-AS · Review Pack</p>
-      <label style="font-size:12px;font-weight:600;color:#121829">User ID</label>
-            <input id="g-id" placeholder="Enter your User ID" style="width:100%;box-sizing:border-box;margin:5px 0 12px;padding:10px;border:1px solid #d4ddf2;border-radius:9px;font-size:14px;text-transform:uppercase" />
-      <label style="font-size:12px;font-weight:600;color:#121829">Password</label>
-      <input id="g-pin" type="password" placeholder="••••" style="width:100%;box-sizing:border-box;margin:5px 0 14px;padding:10px;border:1px solid #d4ddf2;border-radius:9px;font-size:14px" />
-      <button id="g-go" style="width:100%;padding:11px;border:0;border-radius:9px;background:#4338ca;color:#fff;font-weight:600;font-size:14px;cursor:pointer">Enter</button>
-      <p id="g-err" style="display:none;margin:10px 0 0;font-size:12px;color:#e11d48">Wrong User ID or password.</p>
-    </div>`;
-  document.body.appendChild(gate);
-  document.body.style.overflow = 'hidden';
-
-  function tryLogin(){
-    const id = (document.getElementById('g-id').value||'').trim().toUpperCase();
-    const pin = (document.getElementById('g-pin').value||'').trim();
-    if (USERS[id] && USERS[id].pin === pin) { gate.remove(); document.body.style.overflow=''; start(id); }
-    else document.getElementById('g-err').style.display = 'block';
-  }
-  document.getElementById('g-go').onclick = tryLogin;
-  gate.addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
-  document.getElementById('g-id').focus();
-
-  // ---------- feedback panel ----------
-  function start(uid){
-    const u = USERS[uid];
-
-        const tag = document.createElement('div');
-    tag.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:900;display:flex;align-items:center;gap:8px;background:#1a1416;color:#fff;padding:7px 9px 7px 15px;border-radius:999px;font-size:11px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.3)';
-    const who = document.createElement('span');
-    who.textContent = u.name + ' · ' + u.role;
-    const out = document.createElement('button');
-    out.textContent = 'Log out';
-    out.style.cssText = 'border:0;border-radius:999px;background:#c8102e;color:#fff;font-weight:600;font-size:11px;padding:5px 11px;cursor:pointer;font-family:inherit';
-    out.onclick = () => location.reload();
-    tag.appendChild(who); tag.appendChild(out);
-    tag.className = 'no-print';
-    document.body.appendChild(tag);
-
-    if (uid === 'GY') return; // owner doesn't need the form
-
-    const box = document.createElement('div');
-    box.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4';
-    box.style.marginTop = '20px';
-    box.innerHTML =
-      `<div><h2 style="font-size:16px;font-weight:700;margin:0">Feedback Form — ${esc(u.name)} (${esc(u.role)})</h2>
-       <p style="font-size:12px;color:var(--muted-foreground);margin:4px 0 0">Answer what's relevant, then press Send. Drafts save in this browser until sent.</p></div>` +
-      Q.map(([k,label]) =>
-        `<div><label style="display:block;font-size:12px;font-weight:600;margin-bottom:5px">${esc(label)}</label>
-         <textarea data-fb="${k}" rows="2" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid var(--border);border-radius:9px;font-size:12px;background:var(--content);color:var(--foreground)"></textarea></div>`).join('') +
-      `<div><label style="display:block;font-size:12px;font-weight:600;margin-bottom:5px">Overall verdict</label>
-        <select data-fb="verdict" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:9px;font-size:12px;background:var(--content);color:var(--foreground)">
-          <option value="">— select —</option><option>Approved as proposed</option>
-          <option>Approved with changes</option><option>Needs rework</option><option>Discuss on 28 Dec</option>
-        </select></div>
-       <div style="display:flex;gap:8px;flex-wrap:wrap">
-         <button id="fb-wa" style="padding:10px 16px;border:0;border-radius:9px;background:#059669;color:#fff;font-weight:600;font-size:12px;cursor:pointer">Send via WhatsApp</button>
-         <button id="fb-mail" style="padding:10px 16px;border:0;border-radius:9px;background:#4338ca;color:#fff;font-weight:600;font-size:12px;cursor:pointer">Send via Email</button>
-         <button id="fb-copy" style="padding:10px 16px;border:1px solid var(--border);border-radius:9px;background:var(--content);color:var(--foreground);font-weight:600;font-size:12px;cursor:pointer">Copy text</button>
-       </div>`;
-    (document.getElementById('tab-branch') || document.body).appendChild(box);
-
-    // restore + autosave
-    const saved = JSON.parse(localStorage.getItem(K(uid)) || '{}');
-    box.querySelectorAll('[data-fb]').forEach(el => {
-      if (saved[el.dataset.fb]) el.value = saved[el.dataset.fb];
-      el.addEventListener('input', () => {
-        const d = {}; box.querySelectorAll('[data-fb]').forEach(x => d[x.dataset.fb] = x.value);
-        try { localStorage.setItem(K(uid), JSON.stringify(d)); } catch(e){}
-      });
-    });
-
-    function compose(){
-      const g = k => (box.querySelector(`[data-fb="${k}"]`).value || '').trim();
-      let t = `2027 ROADMAP REVIEW\nFrom: ${u.name} (${u.role})\nDate: ${new Date().toLocaleString('en-GB')}\n`;
-      t += `Verdict: ${g('verdict') || '(not set)'}\n`;
-      Q.forEach(([k,label], i) => { const v = g(k); if (v) t += `\n${i+1}. ${label}\n> ${v}\n`; });
-      return t;
-    }
-    document.getElementById('fb-wa').onclick   = () => window.open('https://wa.me/' + MY_WHATSAPP + '?text=' + encodeURIComponent(compose()), '_blank');
-    document.getElementById('fb-mail').onclick = () => window.location.href = 'mailto:' + MY_EMAIL + '?subject=' + encodeURIComponent('2027 Roadmap Review — ' + u.name) + '&body=' + encodeURIComponent(compose());
-    document.getElementById('fb-copy').onclick = () => navigator.clipboard.writeText(compose()).then(() => alert('Copied — paste it to Gee Yao.'));
-  }
-})();
-</script>
