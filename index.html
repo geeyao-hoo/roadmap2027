@@ -880,7 +880,7 @@
       <h2 style="margin:0 0 4px;font-size:18px;font-weight:700;color:#121829">2027 Career Roadmap</h2>
       <p style="margin:0 0 18px;font-size:12px;color:#52607d">Hoo Gee Yao · UTC-AS · Review Pack</p>
       <label style="font-size:12px;font-weight:600;color:#121829">User ID</label>
-      <input id="g-id" placeholder="SY / SK / GY" style="width:100%;box-sizing:border-box;margin:5px 0 12px;padding:10px;border:1px solid #d4ddf2;border-radius:9px;font-size:14px;text-transform:uppercase" />
+            <input id="g-id" placeholder="Enter your User ID" style="width:100%;box-sizing:border-box;margin:5px 0 12px;padding:10px;border:1px solid #d4ddf2;border-radius:9px;font-size:14px;text-transform:uppercase" />
       <label style="font-size:12px;font-weight:600;color:#121829">Password</label>
       <input id="g-pin" type="password" placeholder="••••" style="width:100%;box-sizing:border-box;margin:5px 0 14px;padding:10px;border:1px solid #d4ddf2;border-radius:9px;font-size:14px" />
       <button id="g-go" style="width:100%;padding:11px;border:0;border-radius:9px;background:#4338ca;color:#fff;font-weight:600;font-size:14px;cursor:pointer">Enter</button>
@@ -903,9 +903,16 @@
   function start(uid){
     const u = USERS[uid];
 
-    const tag = document.createElement('div');
-    tag.style.cssText = 'position:fixed;top:10px;right:12px;z-index:900;background:#121829;color:#fff;padding:6px 13px;border-radius:999px;font-size:11px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)';
-    tag.textContent = u.name + ' · ' + u.role;
+        const tag = document.createElement('div');
+    tag.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:900;display:flex;align-items:center;gap:8px;background:#1a1416;color:#fff;padding:7px 9px 7px 15px;border-radius:999px;font-size:11px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.3)';
+    const who = document.createElement('span');
+    who.textContent = u.name + ' · ' + u.role;
+    const out = document.createElement('button');
+    out.textContent = 'Log out';
+    out.style.cssText = 'border:0;border-radius:999px;background:#c8102e;color:#fff;font-weight:600;font-size:11px;padding:5px 11px;cursor:pointer;font-family:inherit';
+    out.onclick = () => location.reload();
+    tag.appendChild(who); tag.appendChild(out);
+    tag.className = 'no-print';
     document.body.appendChild(tag);
 
     if (uid === 'GY') return; // owner doesn't need the form
